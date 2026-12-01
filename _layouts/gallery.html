@@ -28,7 +28,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/plugins/thumbnail/lg-thumbnail.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js" crossorigin="anonymous"></script>
 
-  {% include /analytics-providers/google-gtag.html %}
 </head>
 <body
   class="gallery-page"
@@ -36,6 +35,16 @@
   data-feature-map="false"
   data-feature-collections="true"
   data-feature-progressive-load="true">
+  <header class="gallery-brandbar">
+    <a class="gallery-brandbar__brand" href="/" aria-label="Krzysztof Kotysz — portfolio home">
+      <span aria-hidden="true"></span>
+      <strong>Krzysztof Kotysz</strong>
+    </a>
+    <nav aria-label="Portfolio links">
+      <a href="/personal/">Personal</a>
+      <a href="/gallery/" aria-current="page">Photography</a>
+    </nav>
+  </header>
   <div class="ambient ambient--left" aria-hidden="true"></div>
   <div class="ambient ambient--right" aria-hidden="true"></div>
   <div class="ambient-grid" aria-hidden="true"></div>
@@ -104,7 +113,12 @@
 
         <a class="pill-link" href="/">
           <i class="fa-solid fa-house" aria-hidden="true"></i>
-          <span>Home</span>
+          <span>Portfolio</span>
+        </a>
+
+        <a class="pill-link" href="/personal/">
+          <i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>
+          <span>Personal</span>
         </a>
 
         <a class="pill-link pill-link--instagram" href="https://www.instagram.com/kkotysz" target="_blank" rel="noopener noreferrer">
@@ -125,7 +139,7 @@
 
       <div class="chip-section">
         <p class="chip-title">Countries</p>
-        <div id="country-tags" class="chip-group" role="list"></div>
+        <div id="country-tags" class="chip-group" role="group" aria-label="Countries"></div>
       </div>
 
       <div id="collections-wrap" class="chip-section" hidden>

@@ -1,0 +1,53 @@
+- name: Software
+  items:
+    - Python
+    - Django
+    - JavaScript
+    - PySide6
+    - C and Fortran
+    - Web and desktop applications
+  projects:
+    - bhtom
+    - alps
+    - scientific-data-processing
+- name: Infrastructure
+  items:
+    - Linux
+    - Docker
+    - Prefect
+    - PostgreSQL and InfluxDB
+    - Nginx
+    - Networking
+    - NFS
+    - VPN
+  projects:
+    - bhtom
+    - alps
+- name: Data
+  items:
+    - NumPy, SciPy and Astropy
+    - Time-series analysis
+    - Fourier analysis
+    - Image processing
+    - Spectroscopy
+  projects:
+    - scientific-data-processing
+- name: Systems
+  items:
+    - Sensors
+    - CCD cameras
+    - Telescope control
+    - Hardware-software integration
+  projects:
+    - alps
+    - telescope-software-automation
+- name: Delivery
+  items:
+    - Testing and CI
+    - Documentation
+    - Grants
+    - Teaching
+    - International collaboration
+  projects:
+    - bhtom
+    - telescope-software-automation
