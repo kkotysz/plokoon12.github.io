@@ -12,16 +12,22 @@
   href: /fortran
   icon: fa-solid fa-terminal
 - id: mmwa
+  title: Metody Matematyczne w Astronomii
+  disabled: true
   label: MMwA
   href: /mmwa
   icon: fa-solid fa-chart-line
   line_break: true
 - id: am1
+  title: Analiza Matematyczna 1
+  disabled: true
   label: "AM 1"
   href: /am1
   icon: fa-solid fa-square-root-variable
   line_break: true
 - id: am2
+  title: Analiza Matematyczna 2
+  disabled: true
   label: "AM 2"
   href: /am2
   icon: fa-solid fa-square-root-variable

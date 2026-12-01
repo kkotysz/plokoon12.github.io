@@ -1,7 +1,7 @@
 module.exports = {
   ci: {
     collect: {
-      staticDistDir: "./_site",
+      staticDistDir: process.env.AUDIT_SITE_DIR || "./_site",
       url: [
         "http://localhost/",
         "http://localhost/projects/bhtom/",
@@ -19,8 +19,8 @@ module.exports = {
         "categories:accessibility": ["error", { minScore: 0.95 }],
         "categories:best-practices": ["error", { minScore: 0.95 }],
         "categories:seo": ["error", { minScore: 0.95 }],
-        "cumulative-layout-shift": ["error", { maxNumericValue: 0.1 }],
-        "largest-contentful-paint": ["error", { maxNumericValue: 2500 }]
+        "cumulative-layout-shift": ["error", { maxNumericValue: 0.1, aggregationMethod: "median" }],
+        "largest-contentful-paint": ["error", { maxNumericValue: 2500, aggregationMethod: "median" }]
       }
     },
     upload: {

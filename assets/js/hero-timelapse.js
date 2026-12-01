@@ -3,6 +3,7 @@
 
   var scene = document.querySelector("[data-hero-timelapse]");
   var video = scene && scene.querySelector("[data-hero-video]");
+  var header = document.querySelector("[data-site-header]");
 
   if (!scene || !video) return;
 
@@ -13,7 +14,6 @@
   var framesPerSecond = 12;
   var sceneStart = 0;
   var scrollDistance = 1;
-  var heroExitDistance = 1;
   var duration = 0;
   var targetTime = 0;
   var loadStarted = false;
@@ -29,9 +29,10 @@
   }
 
   function measureScene() {
-    sceneStart = scene.getBoundingClientRect().top + window.pageYOffset;
-    scrollDistance = Math.max(1, scene.offsetHeight - window.innerHeight);
-    heroExitDistance = Math.max(1, window.innerHeight * 0.85);
+    var bounds = scene.getBoundingClientRect();
+    var headerHeight = header ? header.offsetHeight : 0;
+    sceneStart = bounds.top + window.pageYOffset - headerHeight;
+    scrollDistance = Math.max(1, bounds.height);
     requestUpdate();
   }
 
@@ -64,12 +65,11 @@
 
   function updateScene() {
     updateRequested = false;
+    if (shouldRemainStatic()) return;
 
     var scrollPosition = window.pageYOffset - sceneStart;
     var progress = clamp(scrollPosition / scrollDistance, 0, 1);
-    var heroExitProgress = clamp(scrollPosition / heroExitDistance, 0, 1);
     scene.style.setProperty("--story-progress", progress.toFixed(4));
-    scene.style.setProperty("--hero-exit-progress", heroExitProgress.toFixed(4));
 
     if (progress > 0 && !loadStarted) loadVideo();
 
@@ -128,7 +128,6 @@
     scene.classList.remove("is-timelapse-enabled", "is-video-ready");
     scene.classList.add("is-timelapse-static");
     scene.style.setProperty("--story-progress", "0");
-    scene.style.setProperty("--hero-exit-progress", "0");
     duration = 0;
     targetTime = 0;
 

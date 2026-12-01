@@ -1,4 +1,4 @@
-<header class="site-header{% if page.hero %} site-header--overlay{% endif %}" data-site-header>
+<header class="site-header" data-site-header>
   <div class="site-header__inner">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="Krzysztof Kotysz, home">
       <span class="brand__mark" aria-hidden="true"></span>
@@ -10,10 +10,12 @@
     <nav id="portfolio-navigation" class="portfolio-nav" aria-label="Primary" data-navigation>
       <ul>
         {% for link in site.data.navigation.main %}
-          {% assign active = false %}{% if page.url == link.url %}{% assign active = true %}{% endif %}{% if link.url == '/projects/' and page.collection == 'projects' %}{% assign active = true %}{% endif %}
-          <li{% if link.personal %} class="portfolio-nav__personal"{% endif %}><a href="{{ link.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+          <li{% if link.personal or link.gallery %} class="portfolio-nav__persistent{% if link.personal %} portfolio-nav__personal{% endif %}"{% endif %}><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% elsif link.url == '/projects/' and page.collection == 'projects' %} aria-current="location"{% endif %}>{{ link.title }}</a></li>
         {% endfor %}
       </ul>
     </nav>
+    <button class="appearance-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Dark theme" data-theme-toggle>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 14.2A8.8 8.8 0 0 1 9.8 3.3a8.8 8.8 0 1 0 10.9 10.9Z"/></svg>
+    </button>
   </div>
 </header>

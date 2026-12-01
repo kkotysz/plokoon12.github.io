@@ -14,3 +14,7 @@ node_modules/
 .lighthouseci/
 tmp/
 test-results/
+/.agents/skills/design-taste-frontend/
+/.agents/skills/emil-design-eng/
+/.agents/skills/impeccable/
+/.agents/skills/web-design-guidelines/

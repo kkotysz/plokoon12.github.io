@@ -9,12 +9,12 @@ hero_caption: Wrocław skyline at night
 hero_position: center 46%
 ---
 {% assign primary_cv = site.data.cv | where: "status", "available" | first %}
-<header class="page-intro page-hero">
-  {% include subpage-hero-media.html %}
+<header class="page-intro page-hero page-intro--contact">
   <div class="page-hero__content shell">
-    <p class="section-index">Contact</p><h1>Direct contact.<br>No form in the way.</h1>
+    <p class="section-index">Contact</p><h1>Direct contact.<br> No form in the way.</h1>
     <p class="page-intro__lead">Based in Wrocław, Poland. The best first step is an email.</p>
   </div>
+  {% include subpage-hero-media.html %}
 </header>
 
 <section class="contact-panel shell section-rule reveal">

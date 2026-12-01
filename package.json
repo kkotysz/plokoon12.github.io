@@ -4,6 +4,7 @@
   "scripts": {
     "audit:axe": "node scripts/audit_accessibility.mjs",
     "audit:lighthouse": "node scripts/run_lighthouse.mjs",
+    "audit:visual": "node scripts/audit_visual.mjs",
     "test:hero": "node scripts/test_home_hero.mjs"
   },
   "devDependencies": {

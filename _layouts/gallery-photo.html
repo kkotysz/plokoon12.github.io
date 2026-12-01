@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
 
   {% assign photo_title = page.photo_desc | default: page.title | default: "Gallery photo" %}
   {% assign photo_tags = page.photo_tags | default: "" %}
@@ -27,25 +28,23 @@
   <meta name="twitter:description" content="{{ photo_description | escape }}">
   <meta name="twitter:image" content="{{ page.image | absolute_url }}">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="/assets/css/shuffle.css?v=g2">
+  <link rel="stylesheet" href="/assets/css/shuffle.css?v=g5">
+  <link rel="preload" href="/assets/fonts/source-serif-4-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="shortcut icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <style>
     .photo-page-stage {
       display: grid;
       gap: 1rem;
-      padding: 1rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
     }
     .photo-page-card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-l);
-      background: var(--panel);
-      padding: 1rem;
-      box-shadow: var(--shadow-soft);
+      padding-block: 0.75rem 1rem;
+      border-block: 1px solid var(--line);
       display: grid;
       gap: 0.6rem;
     }
@@ -59,12 +58,12 @@
     }
     .photo-page-title {
       margin: 0;
-      font-size: clamp(1.2rem, 3.8vw, 2rem);
-      line-height: 1.1;
+      font: 400 clamp(1.9rem, 1.3rem + 2vw, 3.25rem) / 1.08 var(--gallery-serif);
+      text-wrap: balance;
     }
     .photo-page-tags {
       margin: 0;
-      font-family: "Space Mono", monospace;
+      font-family: var(--gallery-mono);
       font-size: 0.76rem;
       color: var(--ink-soft);
     }
@@ -75,10 +74,7 @@
     }
     .photo-page-figure {
       margin: 0;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-l);
       overflow: hidden;
-      box-shadow: var(--shadow-soft);
       background: var(--panel);
     }
     .photo-page-figure img {
@@ -89,14 +85,10 @@
       object-fit: contain;
       background: rgba(0, 0, 0, 0.2);
     }
-    @media (max-width: 760px) {
-      .photo-page-stage {
-        padding: 0.65rem;
-      }
-    }
   </style>
 </head>
 <body class="gallery-page" data-theme="classic">
+  <a class="gallery-skip-link" href="#gallery-content">Skip to content</a>
   <header class="gallery-brandbar">
     <a class="gallery-brandbar__brand" href="/" aria-label="Krzysztof Kotysz — portfolio home">
       <span aria-hidden="true"></span>
@@ -111,7 +103,7 @@
   <div class="ambient ambient--right" aria-hidden="true"></div>
   <div class="ambient-grid" aria-hidden="true"></div>
 
-  <main class="gallery-shell">
+  <main id="gallery-content" class="gallery-shell" tabindex="-1">
     <section class="gallery-stage photo-page-stage">
       <article class="photo-page-card">
         <p class="photo-page-kicker">Photo permalink</p>

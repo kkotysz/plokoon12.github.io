@@ -1,3 +1,7 @@
+{% assign course = site.data.courses | where: "id", "mmwa" | first %}
+{% if course.disabled %}
+  {% include course-unavailable.html title=course.title %}
+{% else %}
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -79,3 +83,4 @@
   </script>
 </body>
 </html>
+{% endif %}

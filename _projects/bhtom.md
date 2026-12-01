@@ -7,11 +7,16 @@ summary: A web platform coordinating time-domain observations and automated phot
 problem: Time-domain astronomy needs observations from many independent instruments to be coordinated, processed and made useful on short timescales.
 responsibility: I worked across the software and infrastructure boundary, including containerisation and pipeline integration, as part of international collaboration within BHTOM.
 system_flow:
-  - Telescope network
-  - Portal and data intake
-  - Workflow orchestration
-  - CCD reduction and calibration
-  - Standardised photometry
+  - label: Telescope network
+    icon: network
+  - label: Portal and data intake
+    icon: intake
+  - label: Workflow orchestration
+    icon: workflow
+  - label: CCD reduction and calibration
+    icon: ccd
+  - label: Standardised photometry
+    icon: photometry
 contributions:
   - Containerised services and processing components for reproducible operation.
   - Integrated the complete processing pipeline with Prefect during engineering collaboration within BHTOM.

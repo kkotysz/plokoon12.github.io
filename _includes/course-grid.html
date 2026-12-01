@@ -1,8 +1,9 @@
 <nav class="course-grid" aria-label="Nawigacja kursów">
   {% assign active_course = include.active %}
-  {% for course in site.data.courses %}
-    <a class="button course-button{% if course.id == active_course %} active{% endif %}" href="{{ course.href }}">
-      <i class="{{ course.icon }}"></i>
+  {% assign available_courses = site.data.courses | where_exp: "course", "course.disabled != true" %}
+  {% for course in available_courses %}
+    <a class="button course-button{% if course.id == active_course %} active{% endif %}" href="{{ course.href }}"{% if course.id == active_course %} aria-current="page"{% endif %}>
+      <i class="{{ course.icon }}" aria-hidden="true"></i>
       <span class="course-label{% if course.line_break %} multiline{% endif %}">{{ course.label }}</span>
     </a>
   {% endfor %}

@@ -1,0 +1,10 @@
+<ol class="system-flow" role="list" aria-label="{{ include.project.diagram_alt | escape }}">
+  {% for step in include.project.system_flow %}
+    <li class="system-flow__step">
+      <span class="system-flow__axis" aria-hidden="true">
+        <svg class="system-flow__icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><use href="{{ '/assets/images/portfolio/flow-symbols.svg' | relative_url }}#{{ step.icon }}"></use></svg>
+      </span>
+      <span class="system-flow__label">{{ step.label }}</span>
+    </li>
+  {% endfor %}
+</ol>

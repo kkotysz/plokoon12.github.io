@@ -32,7 +32,11 @@
   project: telescope-software-automation
   home: true
 - id: telescope-fieldwork
-  value: "81 + 87 nights"
+  parts:
+    - label: Chile
+      nights: 81
+    - label: Białków
+      nights: 87
   label: "across four campaigns in Chile and work on the 60 cm telescope in Białków"
   home_value: "Field-tested"
   home_label: "168 observing nights: 81 across four campaigns in Chile and 87 at Białków."

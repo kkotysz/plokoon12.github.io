@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  {% include course-head.html title=include.title %}
+</head>
+<body class="course-page">
+  <main class="page page--compact">
+    <a class="home-link" href="{{ '/teaching/' | relative_url }}">← Kursy i materiały</a>
+    <header class="hero">
+      <h1>{{ include.title }}</h1>
+      <p class="lead">Ten kurs jest obecnie niedostępny.</p>
+    </header>
+    {% include course-switcher.html title="Kursy programowania" description="Wybierz dostępny kurs." %}
+  </main>
+</body>
+</html>

@@ -10,15 +10,15 @@ hero_position: center 58%
 ---
 {% assign cv = site.data.cv | first %}
 <header class="page-intro page-hero cv-intro">
-  {% include subpage-hero-media.html %}
   <div class="page-hero__content shell">
-    <p class="section-index">Curriculum vitae</p><h1>Software &<br>Infrastructure CV.</h1>
+    <p class="section-index">Curriculum vitae</p><h1>Software &<br> Infrastructure CV.</h1>
     <p class="page-intro__lead">A concise, two-page record of software engineering, Linux infrastructure, scientific systems and telescope automation.</p>
     <div class="cv-intro__actions link-group">
       <a class="button button--primary" href="{{ cv.file | relative_url }}" download>Download CV · PDF</a>
       <a class="button button--quiet" href="{{ cv.file | relative_url }}" target="_blank" rel="noopener noreferrer">Open in browser <span aria-hidden="true">↗</span></a>
     </div>
   </div>
+  {% include subpage-hero-media.html %}
 </header>
 
 <section class="cv-feature shell section-rule reveal" aria-labelledby="cv-document-title">

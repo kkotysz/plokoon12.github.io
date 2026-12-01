@@ -52,8 +52,15 @@ collections:
 # The following items will not be processed, by default. Create a custom list
 # to override the default setting.
 exclude:
+  - .agents
+  - AGENTS.md
   - DEPLOYMENT.md
+  - DESIGN.md
+  - docs
   - node_modules
+  - scripts/audit_visual.mjs
+  - skills-lock.json
+  - test-results
   - tmp
   - vendor
 

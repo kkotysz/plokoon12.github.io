@@ -9,11 +9,11 @@ hero_caption: VLT instrument platform
 hero_position: center 52%
 ---
 <header class="page-intro page-hero">
-  {% include subpage-hero-media.html %}
   <div class="page-hero__content shell">
-    <p class="section-index">Projects</p><h1>Software that reaches<br>beyond the screen.</h1>
+    <p class="section-index">Projects</p><h1>Software that reaches<br> beyond the screen.</h1>
     <p class="page-intro__lead">Four case studies connecting web systems, pipelines, scientific data and physical instruments.</p>
   </div>
+  {% include subpage-hero-media.html %}
 </header>
 
 <section class="project-index shell section-rule" aria-label="Primary case studies">
@@ -21,9 +21,8 @@ hero_position: center 52%
   {% for project in ordered_projects %}
     <article class="project-index__row reveal">
       <p class="project-index__number">0{{ forloop.index }}</p>
-      <div><p class="eyebrow">{{ project.eyebrow }}</p><h2><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2><p>{{ project.summary }}</p></div>
+      <div><p class="eyebrow">{{ project.eyebrow }}</p><h2><a href="{{ project.url | relative_url }}">{{ project.title }} <span class="project-link__arrow" aria-hidden="true">↗</span></a></h2><p>{{ project.summary }}</p></div>
       {% include technology-preview.html items=project.stack_preview label=project.title %}
-      <a class="project-index__arrow" href="{{ project.url | relative_url }}" aria-label="Read {{ project.title }} case study">↗</a>
     </article>
   {% endfor %}
 </section>

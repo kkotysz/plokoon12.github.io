@@ -4,8 +4,10 @@
     {% assign portfolio_asset_version = site.time | date: "%s" %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#090b0d">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f6f2e8">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="{{ '/assets/js/portfolio-theme.js' | relative_url }}?v={{ portfolio_asset_version }}"></script>
 
     {% assign meta_title = page.meta_title | default: page.title | default: site.title %}
     {% assign meta_description = page.description | default: page.summary | default: site.description %}
@@ -30,6 +32,8 @@
 
     <link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
     <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+    <link rel="preload" href="{{ '/assets/fonts/source-serif-4-display.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ '/assets/fonts/rajdhani-medium.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}?v={{ portfolio_asset_version }}">
     <link rel="alternate" type="application/atom+xml" title="{{ site.title }} feed" href="{{ '/feed.xml' | relative_url }}">
 
@@ -58,7 +62,7 @@
   <body class="portfolio-page{% if page.url == '/' %} portfolio-home{% endif %}{% if page.collection == 'projects' %} portfolio-project{% endif %}">
     <a class="skip-link" href="#main-content">Skip to content</a>
     {% include portfolio-header.html %}
-    <main id="main-content">{{ content }}</main>
+    <main id="main-content" tabindex="-1">{{ content }}</main>
     {% include portfolio-footer.html %}
     <script src="{{ '/assets/js/portfolio.js' | relative_url }}?v={{ portfolio_asset_version }}" defer></script>
     {% if page.hero_timelapse %}<script src="{{ '/assets/js/hero-timelapse.js' | relative_url }}?v={{ portfolio_asset_version }}" defer></script>{% endif %}

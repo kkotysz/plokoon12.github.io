@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="network" viewBox="0 0 32 32">
+    <path d="M16 8v7m0 0L7 22m9-7 9 7"/><circle cx="16" cy="5" r="3"/><circle cx="6" cy="25" r="3"/><circle cx="26" cy="25" r="3"/>
+  </symbol>
+  <symbol id="intake" viewBox="0 0 32 32">
+    <path d="M5 18v10h22V18M5 18h6l2 4h6l2-4h6M16 4v13m-4-4 4 4 4-4"/>
+  </symbol>
+  <symbol id="workflow" viewBox="0 0 32 32">
+    <path d="M5 15h8m7 0h6M16 12V6h10m-10 12v8h10"/><path d="m23 3 3 3-3 3m0 3 3 3-3 3m0 5 3 3-3 3"/><rect x="12" y="12" width="8" height="6"/>
+  </symbol>
+  <symbol id="ccd" viewBox="0 0 32 32">
+    <rect x="6" y="6" width="20" height="20"/><path d="M11 3v3m10-3v3M11 26v3m10-3v3M3 11h3m-3 10h3m20-10h3m-3 10h3"/><rect x="12" y="12" width="8" height="8"/>
+  </symbol>
+  <symbol id="photometry" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="12" stroke-dasharray="2 3"/><circle cx="16" cy="16" r="6"/><path d="M16 13v6m-3-3h6"/>
+  </symbol>
+  <symbol id="all-sky" viewBox="0 0 32 32">
+    <path d="M3 24h26M5 24a11 11 0 0 1 22 0M16 8v-4M7 11 4 8m21 3 3-3"/><path d="M16 17v3m-1.5-1.5h3"/>
+  </symbol>
+  <symbol id="transmission" viewBox="0 0 32 32">
+    <path d="M4 13a18 18 0 0 1 24 0M8 18a12 12 0 0 1 16 0M12 23a6 6 0 0 1 8 0"/><circle cx="16" cy="27" r="1"/>
+  </symbol>
+  <symbol id="services" viewBox="0 0 32 32">
+    <rect x="4" y="5" width="24" height="8"/><rect x="4" y="19" width="24" height="8"/><path d="M8 9h2m5 0h9M8 23h2m5 0h9"/>
+  </symbol>
+  <symbol id="storage" viewBox="0 0 32 32">
+    <ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v17c0 5.3 22 5.3 22 0V7M5 15c0 5.3 22 5.3 22 0"/>
+  </symbol>
+  <symbol id="public-view" viewBox="0 0 32 32">
+    <rect x="3" y="5" width="26" height="22"/><path d="M3 11h26m-10 0v16m4-11h2m-2 5h2"/><circle cx="11" cy="18" r="3"/>
+  </symbol>
+  <symbol id="spectra" viewBox="0 0 32 32">
+    <path d="M4 26h24M7 21V10m5 11V5m6 16v-8m3 8V8m4 13v-5"/>
+  </symbol>
+  <symbol id="quality" viewBox="0 0 32 32">
+    <path d="M12 7h15m-15 9h15m-15 9h15M4 7l2 2 3-4m-5 11 2 2 3-4m-5 9 5 5m0-5-5 5"/>
+  </symbol>
+  <symbol id="fourier" viewBox="0 0 32 32">
+    <path d="M3 16h26M3 16c3-13 8-13 13 0s10 13 13 0"/>
+  </symbol>
+  <symbol id="selection" viewBox="0 0 32 32">
+    <circle cx="9" cy="9" r="2"/><circle cx="23" cy="9" r="2"/><circle cx="9" cy="23" r="2"/><circle cx="23" cy="23" r="2"/><rect x="17" y="3" width="12" height="12"/>
+  </symbol>
+  <symbol id="interpretation" viewBox="0 0 32 32">
+    <circle cx="13" cy="13" r="8"/><path d="m19 19 9 9M9 15l3-4 2 3 3-4"/>
+  </symbol>
+  <symbol id="camera" viewBox="0 0 32 32">
+    <path d="M3 9h7l3-4h6l3 4h7v17H3z"/><circle cx="16" cy="17" r="5"/>
+  </symbol>
+  <symbol id="control" viewBox="0 0 32 32">
+    <path d="M7 4v12m0 5v7m9-24v5m0 5v14m9-24v15m0 5v4M3 16h8v5H3zm9-7h8v5h-8zm9 10h8v5h-8z"/>
+  </symbol>
+  <symbol id="diagnostics" viewBox="0 0 32 32">
+    <rect x="3" y="5" width="26" height="22"/><path d="M6 17h4l3-7 4 12 3-7 2 2h4"/>
+  </symbol>
+  <symbol id="observation" viewBox="0 0 32 32">
+    <path d="M3 10V4h6m14 0h6v6M3 22v6h6m14 0h6v-6"/><circle cx="16" cy="16" r="6"/>
+  </symbol>
+  <symbol id="data" viewBox="0 0 32 32">
+    <rect x="4" y="5" width="24" height="22"/><path d="M4 12h24M4 20h24m-15-8v15m7-15v15"/>
+  </symbol>
+</svg>

@@ -10,22 +10,22 @@ hero_caption: Shooting for the stars
 hero_position: center 48%
 ---
 <header class="page-intro page-hero">
-  {% include subpage-hero-media.html %}
   <div class="page-hero__content shell">
-    <p class="section-index">Personal</p><h1>The work is technical.<br>The perspective is personal.</h1>
+    <p class="section-index">Personal</p><h1>The work is technical.<br> The perspective is personal.</h1>
     <p class="page-intro__lead">Photography, notes and teaching remain visible because they are part of how I observe, explain and share.</p>
   </div>
+  {% include subpage-hero-media.html %}
 </header>
 
-<section class="personal-feature section-rule reveal">
+<section class="personal-feature shell section-rule">
   <a class="personal-feature__media" href="{{ '/gallery/?theme=classic' | relative_url }}">
     <picture>
-      <source srcset="{{ '/assets/images/portfolio/atacama-960.avif' | relative_url }} 960w, {{ '/assets/images/portfolio/atacama-1920.avif' | relative_url }} 1920w" sizes="100vw" type="image/avif">
-      <source srcset="{{ '/assets/images/portfolio/atacama-960.webp' | relative_url }} 960w, {{ '/assets/images/portfolio/atacama-1920.webp' | relative_url }} 1920w" sizes="100vw" type="image/webp">
-      <img src="{{ '/assets/images/portfolio/atacama-1920.jpg' | relative_url }}" alt="Sunset over the Atacama Desert" width="1920" height="1282">
+      <source srcset="{{ '/assets/images/portfolio/atacama-960.avif' | relative_url }} 960w, {{ '/assets/images/portfolio/atacama-1920.avif' | relative_url }} 1920w" sizes="(min-width: 62rem) 55vw, 100vw" type="image/avif">
+      <source srcset="{{ '/assets/images/portfolio/atacama-960.webp' | relative_url }} 960w, {{ '/assets/images/portfolio/atacama-1920.webp' | relative_url }} 1920w" sizes="(min-width: 62rem) 55vw, 100vw" type="image/webp">
+      <img src="{{ '/assets/images/portfolio/atacama-1920.jpg' | relative_url }}" alt="Sunset over the Atacama Desert" width="1920" height="1282" loading="lazy" decoding="async">
     </picture>
   </a>
-  <div class="personal-feature__copy shell"><p class="section-index">Photography</p><h2>Night skies, observatories and the landscapes around them.</h2><p>The gallery contains 486 photographs with searchable tags, locations, themes and dedicated photo pages.</p><a class="button button--primary" href="{{ '/gallery/?theme=classic' | relative_url }}">Open photography</a></div>
+  <div class="personal-feature__copy"><p class="section-index">Photography</p><h2>Night skies, observatories and the landscapes around them.</h2><p>The gallery contains 486 photographs with searchable tags, locations, themes and dedicated photo pages.</p><a class="button button--primary" href="{{ '/gallery/?theme=classic' | relative_url }}">Open photography</a></div>
 </section>
 
 <section class="personal-links shell section-rule">

@@ -7,11 +7,16 @@ summary: Control software, telescope automation and hands-on diagnostics where c
 problem: Observatory systems have to operate reliably in the field, where software faults, instrument behaviour and environmental conditions are inseparable.
 responsibility: I developed and operated telescope software, worked with CCD cameras and diagnosed systems during observing campaigns and on-site work.
 system_flow:
-  - Sensors and CCD cameras
-  - Telescope control software
-  - Automation and diagnostics
-  - Observation execution
-  - Scientific data
+  - label: Sensors and CCD cameras
+    icon: camera
+  - label: Telescope control software
+    icon: control
+  - label: Automation and diagnostics
+    icon: diagnostics
+  - label: Observation execution
+    icon: observation
+  - label: Scientific data
+    icon: data
 contributions:
   - Developed software for a 60 cm telescope.
   - Worked on automation of a 32 cm telescope.

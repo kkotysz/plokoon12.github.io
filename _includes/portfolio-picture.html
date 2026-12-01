@@ -1,0 +1,6 @@
+{% assign image_base = '/assets/images/portfolio/heroes/' | append: include.key | relative_url %}
+<picture class="{{ include.class }}" aria-hidden="true" style="--hero-position: {{ include.position | default: 'center center' }};">
+  <source srcset="{{ image_base }}-960.avif 960w, {{ image_base }}-1920.avif 1920w" sizes="{{ include.sizes }}" type="image/avif">
+  <source srcset="{{ image_base }}-960.webp 960w, {{ image_base }}-1920.webp 1920w" sizes="{{ include.sizes }}" type="image/webp">
+  <img src="{{ image_base }}-1920.jpg" srcset="{{ image_base }}-960.jpg 960w, {{ image_base }}-1920.jpg 1920w" sizes="{{ include.sizes }}" alt="" width="1920" height="1280" decoding="async"{% if include.lazy %} loading="lazy"{% else %} fetchpriority="high"{% endif %}>
+</picture>

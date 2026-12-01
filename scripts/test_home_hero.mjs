@@ -17,6 +17,7 @@ async function runTest(name, test) {
 
 async function openHome(options = {}) {
   const context = await browser.newContext({
+    javaScriptEnabled: options.javaScriptEnabled ?? true,
     viewport: options.viewport || { width: 360, height: 800 },
     reducedMotion: options.reducedMotion || "no-preference"
   });
@@ -48,6 +49,62 @@ async function closeHome(context, consoleErrors) {
   assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join(" | ")}`);
 }
 
+await runTest("compact navigation keeps keyboard focus in the visible UI", async () => {
+  const { context, page, consoleErrors } = await openHome({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: "reduce"
+  });
+  const toggle = page.getByRole("button", { name: "Menu" });
+  const main = page.getByRole("main");
+  const navigation = page.getByRole("navigation", { name: "Primary" });
+  const isFocused = (locator) => locator.evaluate((element) => element === document.activeElement);
+
+  try {
+    await toggle.focus();
+    await page.keyboard.press("Tab");
+    assert.equal(await isFocused(navigation.getByRole("link", { name: "Personal" })), true);
+    await page.keyboard.press("Tab");
+    assert.equal(await isFocused(navigation.getByRole("link", { name: "Photography" })), true);
+    await page.keyboard.press("Tab");
+    assert.equal(await isFocused(page.getByRole("button", { name: "Dark theme" })), true);
+    await page.keyboard.press("Tab");
+    const projects = page.getByRole("link", { name: "View projects" });
+    assert.equal(await isFocused(projects), true);
+    await page.keyboard.press("Escape");
+    assert.equal(await isFocused(projects), true, "Escape should leave focus alone when the menu is closed");
+
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+    assert.equal(await page.locator("main").evaluate((element) => element.inert), true);
+    await page.keyboard.press("Tab");
+    assert.equal(await isFocused(navigation.getByRole("link", { name: "Home" })), true);
+    await page.keyboard.press("Escape");
+    assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+    assert.equal(await isFocused(toggle), true);
+
+    await page.getByRole("link", { name: "Skip to content" }).focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await isFocused(main), true);
+  } finally {
+    await closeHome(context, consoleErrors);
+  }
+});
+
+await runTest("headline and navigation are available without JavaScript", async () => {
+  const { context, page, consoleErrors } = await openHome({ javaScriptEnabled: false });
+
+  try {
+    const headline = page.getByRole("heading", { level: 1 });
+    assert.equal(await headline.isVisible(), true);
+    assert.equal(await headline.evaluate((element) => getComputedStyle(element).opacity), "1");
+    const navigation = page.getByRole("navigation", { name: "Primary" });
+    assert.equal(await navigation.getByRole("link", { name: "Projects" }).isVisible(), true);
+  } finally {
+    await closeHome(context, consoleErrors);
+  }
+});
+
 await runTest("responsive sources and first viewport", async () => {
   const viewports = [
     { width: 360, height: 800, source: "home-telescope-960.mp4" },
@@ -72,18 +129,19 @@ await runTest("responsive sources and first viewport", async () => {
         const video = document.querySelector("[data-hero-video]");
         const cue = document.querySelector(".hero-scroll");
         const buttons = Array.from(document.querySelectorAll(".hero-actions .button"));
-        const cueBox = cue.getBoundingClientRect();
+        const frameBox = backdrop.getBoundingClientRect();
+        const headingBox = hero.querySelector("h1").getBoundingClientRect();
 
         return {
           sceneEnabled: scene.classList.contains("is-timelapse-enabled"),
-          sceneHeight: scene.offsetHeight,
-          heroHeight: hero.offsetHeight,
-          backdropHeight: backdrop.offsetHeight,
+          headingVisible: headingBox.top >= 0 && headingBox.bottom <= innerHeight,
+          frameVisible: frameBox.top >= 0 && Math.min(frameBox.bottom, innerHeight) - frameBox.top > 100,
           backdropPosition: getComputedStyle(backdrop).position,
-          photographyOffset: photography.offsetTop - scene.offsetTop,
+          backdropCoversHero: frameBox.width === innerWidth && frameBox.top < headingBox.top && frameBox.bottom > headingBox.bottom,
+          photographyFollowsScene: photography.offsetTop >= scene.offsetTop + scene.offsetHeight,
           source: video.currentSrc,
           cueText: cue.innerText.replace(/\s+/g, " ").trim(),
-          cueVisible: cueBox.top >= 0 && cueBox.bottom <= innerHeight,
+          cueAvailable: cue.getBoundingClientRect().width > 0,
           buttonsVisible: buttons.every((button) => {
             const box = button.getBoundingClientRect();
             return box.top >= 0 && box.bottom <= innerHeight;
@@ -93,14 +151,14 @@ await runTest("responsive sources and first viewport", async () => {
       });
 
       assert.equal(state.sceneEnabled, true);
-      assert.ok(state.sceneHeight > viewport.height * 5, `Story is too short: ${state.sceneHeight}`);
-      assert.ok(Math.abs(state.heroHeight - viewport.height) <= 2, `Unexpected hero height: ${state.heroHeight}`);
-      assert.ok(Math.abs(state.backdropHeight - viewport.height) <= 2, `Unexpected backdrop height: ${state.backdropHeight}`);
-      assert.equal(state.backdropPosition, "sticky");
-      assert.ok(Math.abs(state.photographyOffset - state.sceneHeight) <= 2, "Photography should begin where the timelapse story ends");
+      assert.equal(state.headingVisible, true);
+      assert.equal(state.frameVisible, true);
+      assert.equal(state.backdropPosition, "absolute");
+      assert.equal(state.backdropCoversHero, true, "The film should fill the viewport width behind the masthead");
+      assert.equal(state.photographyFollowsScene, true);
       assert.ok(state.source.includes(viewport.source), `Unexpected source: ${state.source}`);
       assert.match(state.cueText, /SCROLL TO MOVE THE TELESCOPE/i);
-      assert.equal(state.cueVisible, true);
+      assert.equal(state.cueAvailable, true);
       assert.equal(state.buttonsVisible, true);
       assert.ok(state.overflow <= 0, `Horizontal overflow: ${state.overflow}px`);
     } finally {
@@ -123,7 +181,7 @@ await runTest("working range presents one coherent engineering scope", async () 
       };
     });
 
-    assert.equal(state.index, "01 / Working range");
+    assert.equal(state.index, "Working range");
     assert.equal(state.heading, "Engineering across the whole system.");
     assert.deepEqual(state.labels, [
       "Distributed operations",
@@ -138,60 +196,41 @@ await runTest("working range presents one coherent engineering scope", async () 
   }
 });
 
-await runTest("scroll controls frames until Photography replaces the backdrop", async () => {
-  const { context, page, consoleErrors } = await openHome({ viewport: { width: 360, height: 800 } });
-
-  try {
-    await page.waitForFunction(() => {
-      const video = document.querySelector("[data-hero-video]");
-      return video && video.readyState >= HTMLMediaElement.HAVE_METADATA && Number.isFinite(video.duration);
-    }, null, { timeout: 15_000 });
-
-    const metrics = await page.evaluate(() => ({
-      distance: document.querySelector("[data-hero-timelapse]").offsetHeight - innerHeight,
-      duration: document.querySelector("[data-hero-video]").duration,
-      photographyTop: document.querySelector(".photography-teaser").offsetTop
-    }));
-
-    await page.locator(".hero-scroll").focus();
-    assert.equal(await page.locator(".hero-scroll").isVisible(), true);
-    await page.locator(".hero-scroll").click();
-    await page.waitForFunction(() => window.location.hash === "#evidence" && document.querySelector("#evidence").getBoundingClientRect().top < innerHeight);
-    await page.evaluate(() => window.scrollTo(0, 0));
-
-    for (const progress of [0, 0.25, 0.5, 0.75, 1]) {
-      await page.evaluate((position) => window.scrollTo(0, position), metrics.distance * progress);
-      const expectedTime = Math.round(progress * (Math.round(metrics.duration * 12) - 1)) / 12;
-
-      await page.waitForFunction((expected) => {
-        const video = document.querySelector("[data-hero-video]");
-        return !video.seeking && Math.abs(video.currentTime - expected) < 0.12;
-      }, expectedTime, { timeout: 10_000 });
-
-      const state = await page.evaluate(() => {
+await runTest("scroll scrubs the telescope behind the masthead", async () => {
+  for (const viewport of [{ width: 360, height: 800 }, { width: 1440, height: 900 }]) {
+    const { context, page, consoleErrors } = await openHome({ viewport });
+    try {
+      await page.waitForFunction(() => Number.isFinite(document.querySelector("[data-hero-video]").duration));
+      const metrics = await page.evaluate(() => {
         const scene = document.querySelector("[data-hero-timelapse]");
-        const backdrop = document.querySelector(".home-story__backdrop");
+        const header = document.querySelector("[data-site-header]");
+        const sceneBox = scene.getBoundingClientRect();
         return {
-          progress: Number(getComputedStyle(scene).getPropertyValue("--story-progress")),
-          backdropTop: backdrop.getBoundingClientRect().top
+          start: sceneBox.top + scrollY - header.offsetHeight,
+          distance: sceneBox.height,
+          duration: scene.querySelector("[data-hero-video]").duration,
+          photographyTop: document.querySelector(".photography-teaser").offsetTop
         };
       });
+      await page.locator(".hero-scroll").click();
+      await page.waitForFunction(() => location.hash === "#evidence");
 
-      assert.ok(Math.abs(state.progress - progress) < 0.01, `Progress mismatch at ${progress}: ${state.progress}`);
-      assert.ok(Math.abs(state.backdropTop) <= 1, `Backdrop is not sticky at ${progress}: ${state.backdropTop}`);
+      for (const progress of [0, 0.25, 0.5, 0.75, 1]) {
+        await page.evaluate((position) => window.scrollTo(0, position), metrics.start + metrics.distance * progress);
+        const expectedTime = Math.round(progress * (Math.round(metrics.duration * 12) - 1)) / 12;
+        await page.waitForFunction(({ progress, expectedTime }) => {
+          const scene = document.querySelector("[data-hero-timelapse]");
+          const video = scene.querySelector("[data-hero-video]");
+          const currentProgress = Number(getComputedStyle(scene).getPropertyValue("--story-progress"));
+          return !video.seeking && Math.abs(video.currentTime - expectedTime) < 0.12 && Math.abs(currentProgress - progress) < 0.012;
+        }, { progress, expectedTime });
+      }
+
+      await page.evaluate((position) => window.scrollTo(0, position), metrics.photographyTop);
+      await page.waitForFunction(() => document.querySelector(".home-story__backdrop").getBoundingClientRect().bottom <= 1);
+    } finally {
+      await closeHome(context, consoleErrors);
     }
-
-    await page.evaluate((position) => window.scrollTo(0, position), metrics.photographyTop);
-    await page.waitForFunction(() => Math.abs(document.querySelector(".photography-teaser").getBoundingClientRect().top) <= 1);
-
-    const transition = await page.evaluate(() => ({
-      backdropBottom: document.querySelector(".home-story__backdrop").getBoundingClientRect().bottom,
-      photographyTop: document.querySelector(".photography-teaser").getBoundingClientRect().top
-    }));
-    assert.ok(transition.backdropBottom <= 1, `Timelapse did not stop at Photography: ${transition.backdropBottom}`);
-    assert.ok(Math.abs(transition.photographyTop) <= 1);
-  } finally {
-    await closeHome(context, consoleErrors);
   }
 });
 
@@ -204,9 +243,7 @@ await runTest("reduced motion keeps the static poster", async () => {
       const video = document.querySelector("[data-hero-video]");
       return {
         enabled: scene.classList.contains("is-timelapse-enabled"),
-        height: scene.offsetHeight,
-        viewportHeight: innerHeight,
-        backdropPosition: getComputedStyle(document.querySelector(".home-story__backdrop")).position,
+        posterVisible: document.querySelector(".home-hero__media img").naturalWidth > 0,
         source: video.currentSrc,
         videoDisplay: getComputedStyle(video).display,
         label: document.querySelector(".hero-scroll").innerText.replace(/\s+/g, " ").trim()
@@ -214,8 +251,7 @@ await runTest("reduced motion keeps the static poster", async () => {
     });
 
     assert.equal(state.enabled, false);
-    assert.ok(state.height > state.viewportHeight * 5);
-    assert.equal(state.backdropPosition, "sticky");
+    assert.equal(state.posterVisible, true);
     assert.equal(state.source, "");
     assert.equal(state.videoDisplay, "none");
     assert.match(state.label, /CONTINUE TO WORKING RANGE/i);
@@ -233,17 +269,14 @@ await runTest("data saver keeps the static poster", async () => {
       const video = document.querySelector("[data-hero-video]");
       return {
         enabled: scene.classList.contains("is-timelapse-enabled"),
-        height: scene.offsetHeight,
-        viewportHeight: innerHeight,
-        backdropPosition: getComputedStyle(document.querySelector(".home-story__backdrop")).position,
+        posterVisible: document.querySelector(".home-hero__media img").naturalWidth > 0,
         source: video.currentSrc,
         label: document.querySelector(".hero-scroll").innerText.replace(/\s+/g, " ").trim()
       };
     });
 
     assert.equal(state.enabled, false);
-    assert.ok(state.height > state.viewportHeight * 5);
-    assert.equal(state.backdropPosition, "sticky");
+    assert.equal(state.posterVisible, true);
     assert.equal(state.source, "");
     assert.match(state.label, /CONTINUE TO WORKING RANGE/i);
   } finally {
@@ -265,13 +298,12 @@ await runTest("video failure falls back to the poster", async () => {
       const scene = document.querySelector("[data-hero-timelapse]");
       return {
         static: scene.classList.contains("is-timelapse-static"),
-        height: scene.offsetHeight,
-        viewportHeight: innerHeight
+        posterVisible: document.querySelector(".home-hero__media img").naturalWidth > 0
       };
     });
 
     assert.equal(state.static, true);
-    assert.ok(state.height > state.viewportHeight * 5);
+    assert.equal(state.posterVisible, true);
   } finally {
     await context.close();
   }

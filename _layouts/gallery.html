@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en">
 <head>
-  {% assign gallery_assets_v = "g2" %}
+  {% assign gallery_assets_v = "g5" %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
   <title>Gallery</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/css/lightgallery.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/css/lg-zoom.min.css">
@@ -17,6 +17,7 @@
 
   <link rel="stylesheet" href="/assets/css/shuffle.css?v={{ gallery_assets_v }}">
 
+  <link rel="preload" href="/assets/fonts/source-serif-4-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="shortcut icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -35,6 +36,7 @@
   data-feature-map="false"
   data-feature-collections="true"
   data-feature-progressive-load="true">
+  <a class="gallery-skip-link" href="#gallery-content">Skip to content</a>
   <header class="gallery-brandbar">
     <a class="gallery-brandbar__brand" href="/" aria-label="Krzysztof Kotysz — portfolio home">
       <span aria-hidden="true"></span>
@@ -49,16 +51,17 @@
   <div class="ambient ambient--right" aria-hidden="true"></div>
   <div class="ambient-grid" aria-hidden="true"></div>
 
-  <main class="gallery-shell">
+  <main id="gallery-content" class="gallery-shell" tabindex="-1">
+    <h1 class="gallery-title">Photography</h1>
     <section class="control-deck" aria-label="Gallery controls">
       <div class="deck-row deck-row--main">
-        <label class="search-wrap" for="gallery-search">
+        <div class="search-wrap">
           <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input id="gallery-search" class="deck-input" type="search" placeholder="Search tags, places, scenes..." autocomplete="off" spellcheck="false">
+          <input id="gallery-search" name="q" class="deck-input" type="search" aria-label="Search photos" placeholder="Search tags, places, scenes…" autocomplete="off" spellcheck="false">
           <button id="clear-search" class="icon-button" type="button" aria-label="Clear search">
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>
           </button>
-        </label>
+        </div>
 
         <label class="select-wrap" for="gallery-sort">
           <span>Sort</span>
@@ -85,109 +88,115 @@
         </label>
       </div>
 
-      <div class="deck-row deck-row--actions">
-        <button id="surprise-me" class="pill-button" type="button">
-          <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-          <span>Surprise me</span>
-        </button>
+      <div id="date-timeline-wrap" class="timeline-section" hidden>
+        <p class="chip-title">Timeline</p>
+        <div id="date-timeline" class="timeline-group" role="group" aria-label="Jump to month"></div>
+      </div>
 
-        <button id="shuffle-visible" class="pill-button" type="button">
-          <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
-          <span>Reshuffle</span>
-        </button>
-
-        <button id="reset-all" class="pill-button" type="button">
-          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
-          <span>Reset</span>
-        </button>
-
-        <button id="copy-view-link" class="pill-button" type="button">
-          <i class="fa-solid fa-link" aria-hidden="true"></i>
-          <span>Copy view</span>
-        </button>
-
-        <button id="show-shortcuts" class="pill-button" type="button">
-          <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
-          <span>Shortcuts</span>
-        </button>
-
-        <a class="pill-link" href="/">
-          <i class="fa-solid fa-house" aria-hidden="true"></i>
-          <span>Portfolio</span>
-        </a>
-
-        <a class="pill-link" href="/personal/">
-          <i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>
-          <span>Personal</span>
-        </a>
-
-        <a class="pill-link pill-link--instagram" href="https://www.instagram.com/kkotysz" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-instagram" aria-hidden="true"></i>
-          <span>Instagram</span>
-          <img src="/assets/images/insta_qr.png" alt="Instagram QR" class="insta-preview">
-        </a>
-
+      <div class="gallery-refinements">
         <div class="gallery-count-pill" role="status" aria-live="polite" aria-atomic="true">
           <span id="gallery-counts">Visible 0 / 0 photos</span>
         </div>
-      </div>
+        <details>
+          <summary>Filters and tools</summary>
+          <div class="gallery-refinements__body">
+            <div class="deck-row deck-row--actions">
+              <button id="surprise-me" class="pill-button" type="button">
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                <span>Surprise me</span>
+              </button>
 
-      <div id="date-timeline-wrap" class="timeline-section" hidden>
-        <p class="chip-title">Timeline</p>
-        <div id="date-timeline" class="timeline-group" role="list"></div>
-      </div>
+              <button id="shuffle-visible" class="pill-button" type="button">
+                <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
+                <span>Reshuffle</span>
+              </button>
 
-      <div class="chip-section">
-        <p class="chip-title">Countries</p>
-        <div id="country-tags" class="chip-group" role="group" aria-label="Countries"></div>
-      </div>
+              <button id="reset-all" class="pill-button" type="button">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                <span>Reset</span>
+              </button>
 
-      <div id="collections-wrap" class="chip-section" hidden>
-        <div class="chip-head">
-          <p class="chip-title">Collections</p>
-          <button
-            id="toggle-collections"
-            class="chip-head-button chip-head-button--toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="collections-panel"
-            aria-label="Expand collections">+</button>
-        </div>
-        <div id="collections-panel" class="collections-panel" hidden>
-          <div class="chip-head-actions">
-            <button id="clear-collection" class="chip-head-button" type="button">Clear collection</button>
-          </div>
-          <div id="collection-tags" class="chip-group chip-group--dense" role="list"></div>
-        </div>
-      </div>
+              <button id="copy-view-link" class="pill-button" type="button">
+                <i class="fa-solid fa-link" aria-hidden="true"></i>
+                <span>Copy view</span>
+              </button>
 
-      <div id="advanced-tags-wrap" class="chip-section">
-        <div class="chip-head">
-          <p class="chip-title">Tag filters</p>
-          <button
-            id="toggle-tag-filters"
-            class="chip-head-button chip-head-button--toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="tag-filter-panel"
-            aria-label="Expand tag filters">+</button>
-        </div>
-        <div id="tag-filter-panel" class="tag-filter-panel" hidden>
-          <div class="chip-head-actions">
-            <button id="tag-mode-toggle" class="chip-head-button" type="button" aria-pressed="false">Match: ALL</button>
-            <button id="clear-tag-filters" class="chip-head-button" type="button">Clear tags</button>
-          </div>
-          <div class="tag-filter-columns">
-            <div class="tag-filter-column">
-              <p class="chip-subtitle">Include</p>
-              <div id="include-tags" class="chip-group chip-group--dense" role="list"></div>
+              <button id="show-shortcuts" class="pill-button" type="button">
+                <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
+                <span>Shortcuts</span>
+              </button>
+
+              <a class="pill-link" href="/">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span>Portfolio</span>
+              </a>
+
+              <a class="pill-link" href="/personal/">
+                <i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>
+                <span>Personal</span>
+              </a>
+
+              <a class="pill-link pill-link--instagram" href="https://www.instagram.com/kkotysz" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+                <span>Instagram</span>
+                <img src="/assets/images/insta_qr.png" alt="Instagram QR" width="705" height="810" class="insta-preview">
+              </a>
             </div>
-            <div class="tag-filter-column">
-              <p class="chip-subtitle">Exclude</p>
-              <div id="exclude-tags" class="chip-group chip-group--dense" role="list"></div>
+
+            <div class="chip-section">
+              <p class="chip-title">Countries</p>
+              <div id="country-tags" class="chip-group" role="group" aria-label="Countries"></div>
+            </div>
+
+            <div id="collections-wrap" class="chip-section" hidden>
+              <div class="chip-head">
+                <p class="chip-title">Collections</p>
+                <button
+                  id="toggle-collections"
+                  class="chip-head-button chip-head-button--toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="collections-panel"
+                  aria-label="Expand collections">+</button>
+              </div>
+              <div id="collections-panel" class="collections-panel" hidden>
+                <div class="chip-head-actions">
+                  <button id="clear-collection" class="chip-head-button" type="button">Clear collection</button>
+                </div>
+                <div id="collection-tags" class="chip-group chip-group--dense" role="list"></div>
+              </div>
+            </div>
+
+            <div id="advanced-tags-wrap" class="chip-section">
+              <div class="chip-head">
+                <p class="chip-title">Tag filters</p>
+                <button
+                  id="toggle-tag-filters"
+                  class="chip-head-button chip-head-button--toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="tag-filter-panel"
+                  aria-label="Expand tag filters">+</button>
+              </div>
+              <div id="tag-filter-panel" class="tag-filter-panel" hidden>
+                <div class="chip-head-actions">
+                  <button id="tag-mode-toggle" class="chip-head-button" type="button" aria-pressed="false">Match: ALL</button>
+                  <button id="clear-tag-filters" class="chip-head-button" type="button">Clear tags</button>
+                </div>
+                <div class="tag-filter-columns">
+                  <div class="tag-filter-column">
+                    <p class="chip-subtitle">Include</p>
+                    <div id="include-tags" class="chip-group chip-group--dense" role="list"></div>
+                  </div>
+                  <div class="tag-filter-column">
+                    <p class="chip-subtitle">Exclude</p>
+                    <div id="exclude-tags" class="chip-group chip-group--dense" role="list"></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        </details>
       </div>
 
     </section>
@@ -255,8 +264,8 @@
                 </div>
               </article>
             </a>
-            <a class="tile-permalink-chip" href="/gallery/photo/{{ slug }}/" aria-label="Open dedicated photo page">
-              <i class="fa-solid fa-link" aria-hidden="true"></i>
+            <a class="tile-permalink-chip" href="/gallery/photo/{{ slug }}/" aria-label="Open photo page for {{ desc_text | escape }}">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
               <span>Photo page</span>
             </a>
           </div>

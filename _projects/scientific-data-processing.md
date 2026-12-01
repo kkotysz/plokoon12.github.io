@@ -8,11 +8,16 @@ summary: A connected body of work spanning space-telescope photometry, time-seri
 problem: Large observational datasets only become useful after consistent extraction, quality control, candidate selection and domain-specific analysis.
 responsibility: I processed and analysed space-telescope data, including light curves from NASA's TESS mission, reduced the candidate set and prepared observational material for scientific interpretation.
 system_flow:
-  - Space telescope data and spectra
-  - Extraction and quality control
-  - Time-series and Fourier analysis
-  - Candidate selection
-  - Scientific interpretation
+  - label: Space telescope data and spectra
+    icon: spectra
+  - label: Extraction and quality control
+    icon: quality
+  - label: Time-series and Fourier analysis
+    icon: fourier
+  - label: Candidate selection
+    icon: selection
+  - label: Scientific interpretation
+    icon: interpretation
 contributions:
   - Processed and analysed the full stellar light-curve dataset.
   - Reduced the dataset to a scientifically focused candidate set.

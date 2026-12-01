@@ -5,6 +5,7 @@
     return;
   }
 
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var GRID_GUTTER = 10;
   var MOBILE_BREAKPOINT = 760;
   var SMALL_MOBILE_BREAKPOINT = 520;
@@ -82,8 +83,6 @@
     square: "Square",
     panorama: "Panorama"
   };
-
-  var ROMAN_MONTHS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
   var state = {
     query: "",
@@ -1020,7 +1019,11 @@
     var selectId = String($select.attr("id") || "");
     var menuId = (selectId ? (selectId + "-menu") : ("custom-select-menu-" + Math.random().toString(36).slice(2)));
     var selectedLabel = getCustomSelectOptionLabel($select, $select.val());
-    var fieldLabel = String($wrap.children("span").first().text() || "Options").trim();
+    var $fieldLabel = $wrap.children("span").first();
+    var fieldLabel = String($fieldLabel.text() || "Options").trim();
+    var labelId = menuId + "-label";
+    var valueId = menuId + "-value";
+    $fieldLabel.attr("id", labelId);
 
     $wrap.addClass("has-custom-select");
     $select.addClass("is-native-hidden");
@@ -1037,11 +1040,13 @@
       type: "button",
       "aria-haspopup": "listbox",
       "aria-expanded": "false",
-      "aria-controls": menuId
+      "aria-controls": menuId,
+      "aria-labelledby": labelId + " " + valueId
     });
 
     $trigger.append($("<span>", {
       "class": "custom-select-value",
+      id: valueId,
       text: selectedLabel
     }));
     $trigger.append($("<i>", {
@@ -1068,6 +1073,7 @@
         "class": "custom-select-option" + (isSelected ? " is-active" : ""),
         type: "button",
         role: "option",
+        tabindex: -1,
         "data-value": optionValue,
         "aria-selected": isSelected ? "true" : "false",
         text: optionLabel
@@ -1110,6 +1116,10 @@
       if (nextValue !== prevValue) {
         $select.trigger("change");
       }
+    });
+
+    $custom.on("focusout", function(event) {
+      if (event.relatedTarget && !this.contains(event.relatedTarget)) setCustomSelectOpen($custom, false);
     });
 
     $custom.on("keydown", ".custom-select-trigger, .custom-select-option", function(event) {
@@ -1243,12 +1253,6 @@
   }
 
   function getMonthLabel(date) {
-    if (window.innerWidth <= MOBILE_BREAKPOINT) {
-      var romanMonth = ROMAN_MONTHS[date.getMonth()] || String(date.getMonth() + 1);
-      var shortYear = String(date.getFullYear()).slice(-2);
-      return romanMonth + " " + shortYear;
-    }
-
     if (!timelineLabelFormatter && typeof Intl !== "undefined" && Intl.DateTimeFormat) {
       var locale = document.documentElement.lang || navigator.language || "en-US";
       try {
@@ -1316,7 +1320,7 @@
     if (typeof timelineEl.scrollTo === "function") {
       timelineEl.scrollTo({
         left: targetLeft,
-        behavior: behavior || "smooth"
+        behavior: reducedMotion.matches ? "auto" : (behavior || "smooth")
       });
       return;
     }
@@ -1420,7 +1424,7 @@
 
     window.scrollTo({
       top: Math.max(0, Math.round(top - offset)),
-      behavior: "smooth"
+      behavior: reducedMotion.matches ? "auto" : "smooth"
     });
 
     setTimelineActive(monthKey, { force: true, scrollIntoView: true });
@@ -2250,7 +2254,7 @@
 
     hasEnabledIsotopeTransitions = true;
     $grid.isotope("option", {
-      transitionDuration: ISOTOPE_TRANSITION_MS
+      transitionDuration: reducedMotion.matches ? "0ms" : ISOTOPE_TRANSITION_MS
     });
   }
 
@@ -3554,7 +3558,7 @@
     $scrollProgress.on("click", function() {
       window.scrollTo({
         top: 0,
-        behavior: "smooth"
+        behavior: reducedMotion.matches ? "auto" : "smooth"
       });
     });
 
