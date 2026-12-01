@@ -8,7 +8,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
-    "@lhci/cli": "0.15.1",
+    "@lhci/cli": "0.16.1",
     "playwright": "1.62.1"
   }
 }
