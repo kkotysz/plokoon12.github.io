@@ -3,9 +3,10 @@
 
   var scene = document.querySelector("[data-hero-timelapse]");
   var video = scene && scene.querySelector("[data-hero-video]");
+  var backdrop = scene && scene.querySelector(".home-story__backdrop");
   var header = document.querySelector("[data-site-header]");
 
-  if (!scene || !video) return;
+  if (!scene || !video || !backdrop) return;
 
   var mobileQuery = window.matchMedia("(max-width: 52rem)");
   var reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -32,7 +33,8 @@
     var bounds = scene.getBoundingClientRect();
     var headerHeight = header ? header.offsetHeight : 0;
     sceneStart = bounds.top + window.pageYOffset - headerHeight;
-    scrollDistance = Math.max(1, bounds.height);
+    // Reach the last frame while part of the backdrop is still on screen.
+    scrollDistance = Math.max(1, bounds.height - backdrop.offsetHeight * 0.45);
     requestUpdate();
   }
 
@@ -168,6 +170,10 @@
   window.addEventListener("resize", measureScene, { passive: true });
   window.addEventListener("load", measureScene, { once: true });
   window.addEventListener("pageshow", measureScene);
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(measureScene).observe(scene);
+  }
 
   ["wheel", "touchstart"].forEach(function (eventName) {
     window.addEventListener(eventName, loadVideo, { once: true, passive: true });

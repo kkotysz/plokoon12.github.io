@@ -21,7 +21,7 @@ hero_position: center 52%
   {% for project in ordered_projects %}
     <article class="project-index__row reveal">
       <p class="project-index__number">0{{ forloop.index }}</p>
-      <div><p class="eyebrow">{{ project.eyebrow }}</p><h2><a href="{{ project.url | relative_url }}">{{ project.title }} <span class="project-link__arrow" aria-hidden="true">↗</span></a></h2><p>{{ project.summary }}</p></div>
+      <div><p class="eyebrow">{{ project.eyebrow }}</p><h2><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2><p>{{ project.summary }}</p></div>
       {% include technology-preview.html items=project.stack_preview label=project.title %}
     </article>
   {% endfor %}
@@ -33,7 +33,7 @@ hero_position: center 52%
     <div>
       <p>{{ project.summary }}</p>
       {% include technology-stack.html groups=project.stack_groups scope=project.id %}
-      <div class="link-group">{% for link in project.links %}<a class="text-link" href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }} <span aria-hidden="true">↗</span></a>{% endfor %}</div>
+      <div class="link-group">{% for link in project.links %}<a class="text-link" href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }}</a>{% endfor %}</div>
     </div>
   </section>
 {% endfor %}

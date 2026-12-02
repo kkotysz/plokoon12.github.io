@@ -41,7 +41,7 @@ hero_position: center 54%
         <nav class="experience-item__projects" aria-label="Related projects for {{ item.role }}">
           {% for project_slug in item.projects %}
             {% assign linked_project = site.projects | where: "slug", project_slug | first %}
-            <a href="{{ linked_project.url | relative_url }}">{{ linked_project.title }} <span aria-hidden="true">↗</span></a>
+            <a href="{{ linked_project.url | relative_url }}">{{ linked_project.title }}</a>
           {% endfor %}
         </nav>
       </div>

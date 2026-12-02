@@ -29,6 +29,6 @@ hero_position: center 48%
 </section>
 
 <section class="personal-links shell section-rule">
-  <article class="reveal"><p class="section-index">Writing</p><h2>Blog</h2><p>A small archive of astronomy, technology and photographic notes.</p><a class="text-link" href="{{ '/posts/' | relative_url }}">Read posts <span aria-hidden="true">→</span></a></article>
-  <article class="reveal"><p class="section-index">Teaching</p><h2>Course materials</h2><p>Notebooks, references and materials prepared for university teaching.</p><a class="text-link" href="{{ '/teaching/' | relative_url }}">Open teaching <span aria-hidden="true">→</span></a></article>
+  <article class="reveal"><p class="section-index">Writing</p><h2>Blog</h2><p>A small archive of astronomy, technology and photographic notes.</p><a class="text-link" href="{{ '/posts/' | relative_url }}">Read posts</a></article>
+  <article class="reveal"><p class="section-index">Teaching</p><h2>Course materials</h2><p>Notebooks, references and materials prepared for university teaching.</p><a class="text-link" href="{{ '/teaching/' | relative_url }}">Open teaching</a></article>
 </section>

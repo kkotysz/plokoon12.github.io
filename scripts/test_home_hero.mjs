@@ -128,7 +128,7 @@ await runTest("responsive sources and first viewport", async () => {
         const photography = document.querySelector(".photography-teaser");
         const video = document.querySelector("[data-hero-video]");
         const cue = document.querySelector(".hero-scroll");
-        const buttons = Array.from(document.querySelectorAll(".hero-actions .button"));
+        const actions = Array.from(document.querySelectorAll(".hero-actions a"));
         const frameBox = backdrop.getBoundingClientRect();
         const headingBox = hero.querySelector("h1").getBoundingClientRect();
 
@@ -142,8 +142,8 @@ await runTest("responsive sources and first viewport", async () => {
           source: video.currentSrc,
           cueText: cue.innerText.replace(/\s+/g, " ").trim(),
           cueAvailable: cue.getBoundingClientRect().width > 0,
-          buttonsVisible: buttons.every((button) => {
-            const box = button.getBoundingClientRect();
+          actionsVisible: actions.length === 3 && actions.every((action) => {
+            const box = action.getBoundingClientRect();
             return box.top >= 0 && box.bottom <= innerHeight;
           }),
           overflow: document.documentElement.scrollWidth - innerWidth
@@ -153,13 +153,13 @@ await runTest("responsive sources and first viewport", async () => {
       assert.equal(state.sceneEnabled, true);
       assert.equal(state.headingVisible, true);
       assert.equal(state.frameVisible, true);
-      assert.equal(state.backdropPosition, "absolute");
+      assert.equal(state.backdropPosition, "sticky");
       assert.equal(state.backdropCoversHero, true, "The film should fill the viewport width behind the masthead");
       assert.equal(state.photographyFollowsScene, true);
       assert.ok(state.source.includes(viewport.source), `Unexpected source: ${state.source}`);
       assert.match(state.cueText, /SCROLL TO MOVE THE TELESCOPE/i);
       assert.equal(state.cueAvailable, true);
-      assert.equal(state.buttonsVisible, true);
+      assert.equal(state.actionsVisible, true);
       assert.ok(state.overflow <= 0, `Horizontal overflow: ${state.overflow}px`);
     } finally {
       await closeHome(context, consoleErrors);
@@ -196,38 +196,56 @@ await runTest("working range presents one coherent engineering scope", async () 
   }
 });
 
-await runTest("scroll scrubs the telescope behind the masthead", async () => {
+await runTest("scroll scrubs the telescope while Working range crosses the frame", async () => {
   for (const viewport of [{ width: 360, height: 800 }, { width: 1440, height: 900 }]) {
     const { context, page, consoleErrors } = await openHome({ viewport });
     try {
       await page.waitForFunction(() => Number.isFinite(document.querySelector("[data-hero-video]").duration));
-      const metrics = await page.evaluate(() => {
+      const { headerHeight, chapterTop, nextSectionTop } = await page.evaluate(() => {
         const scene = document.querySelector("[data-hero-timelapse]");
         const header = document.querySelector("[data-site-header]");
-        const sceneBox = scene.getBoundingClientRect();
         return {
-          start: sceneBox.top + scrollY - header.offsetHeight,
-          distance: sceneBox.height,
-          duration: scene.querySelector("[data-hero-video]").duration,
-          photographyTop: document.querySelector(".photography-teaser").offsetTop
+          headerHeight: header.offsetHeight,
+          chapterTop: scene.querySelector("#evidence").getBoundingClientRect().top + scrollY,
+          nextSectionTop: document.querySelector(".featured-projects").getBoundingClientRect().top + scrollY
         };
       });
       await page.locator(".hero-scroll").click();
       await page.waitForFunction(() => location.hash === "#evidence");
+      assert.equal(await page.locator("#evidence").evaluate((section) => section === document.activeElement), true);
 
-      for (const progress of [0, 0.25, 0.5, 0.75, 1]) {
-        await page.evaluate((position) => window.scrollTo(0, position), metrics.start + metrics.distance * progress);
-        const expectedTime = Math.round(progress * (Math.round(metrics.duration * 12) - 1)) / 12;
-        await page.waitForFunction(({ progress, expectedTime }) => {
+      async function scrollAndReadFrame(position) {
+        await page.evaluate(async (top) => {
+          window.scrollTo({ top, behavior: "instant" });
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        }, position);
+        const handle = await page.waitForFunction(() => {
           const scene = document.querySelector("[data-hero-timelapse]");
           const video = scene.querySelector("[data-hero-video]");
-          const currentProgress = Number(getComputedStyle(scene).getPropertyValue("--story-progress"));
-          return !video.seeking && Math.abs(video.currentTime - expectedTime) < 0.12 && Math.abs(currentProgress - progress) < 0.012;
-        }, { progress, expectedTime });
+          const progress = Number(scene.style.getPropertyValue("--story-progress"));
+          const lastFrame = Math.round(video.duration * 12) - 1;
+          if (video.seeking || Math.abs(video.currentTime - Math.round(progress * lastFrame) / 12) > 0.04) return false;
+          return {
+            time: video.currentTime,
+            duration: video.duration,
+            frameTop: scene.querySelector(".home-story__backdrop").getBoundingClientRect().top,
+            frameBottom: scene.querySelector(".home-story__backdrop").getBoundingClientRect().bottom
+          };
+        });
+        return handle.jsonValue();
       }
 
-      await page.evaluate((position) => window.scrollTo(0, position), metrics.photographyTop);
-      await page.waitForFunction(() => document.querySelector(".home-story__backdrop").getBoundingClientRect().bottom <= 1);
+      const entering = await scrollAndReadFrame(chapterTop - headerHeight - 160);
+      const reading = await scrollAndReadFrame(chapterTop - headerHeight + 140);
+      assert.ok(Math.abs(entering.frameTop - headerHeight) <= 1, "The film stays pinned as Working range enters");
+      assert.ok(reading.frameBottom > headerHeight + 160, "The film remains visible while reading Working range");
+      assert.ok(reading.time - entering.time > 0.25, "The telescope keeps moving as Working range scrolls");
+      assert.ok(entering.duration - reading.time > 0.25, "More frames remain while Working range is visible");
+      assert.ok(Math.abs((await scrollAndReadFrame(chapterTop - headerHeight - 160)).time - entering.time) < 0.12);
+
+      const nextSection = await scrollAndReadFrame(nextSectionTop - headerHeight);
+      assert.ok(nextSection.frameBottom <= headerHeight + 1, "The film leaves before Selected projects");
+      assert.ok(nextSection.duration - nextSection.time < 0.12, "The film reaches its last frame");
     } finally {
       await closeHome(context, consoleErrors);
     }

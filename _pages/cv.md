@@ -15,7 +15,7 @@ hero_position: center 58%
     <p class="page-intro__lead">A concise, two-page record of software engineering, Linux infrastructure, scientific systems and telescope automation.</p>
     <div class="cv-intro__actions link-group">
       <a class="button button--primary" href="{{ cv.file | relative_url }}" download>Download CV · PDF</a>
-      <a class="button button--quiet" href="{{ cv.file | relative_url }}" target="_blank" rel="noopener noreferrer">Open in browser <span aria-hidden="true">↗</span></a>
+      <a class="button button--quiet" href="{{ cv.file | relative_url }}" target="_blank" rel="noopener noreferrer">Open in browser</a>
     </div>
   </div>
   {% include subpage-hero-media.html %}
@@ -38,5 +38,5 @@ hero_position: center 58%
 
 <section class="page-contact shell section-rule reveal">
   <div><p class="section-index">02 / Evidence</p><h2>Continue with the projects.</h2></div>
-  <div><p>The case studies provide the system context and technical decisions behind the two-page summary.</p><a class="text-link" href="{{ '/projects/' | relative_url }}">View projects <span aria-hidden="true">→</span></a></div>
+  <div><p>The case studies provide the system context and technical decisions behind the two-page summary.</p><a class="text-link" href="{{ '/projects/' | relative_url }}">View projects</a></div>
 </section>
