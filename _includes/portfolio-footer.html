@@ -2,8 +2,8 @@
   <div class="shell portfolio-footer__inner">
     <div><p class="portfolio-footer__name">Krzysztof Kotysz</p><p>Software, infrastructure, scientific data and instrumentation.</p></div>
     <nav aria-label="Footer">
-      <a href="mailto:k.kotysz@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+      <a href="mailto:{{ site.email | escape }}">
+        {% include mail-icon.html %}
         Email
       </a>
       <a href="https://github.com/kkotysz" target="_blank" rel="noopener noreferrer">

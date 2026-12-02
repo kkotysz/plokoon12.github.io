@@ -38,7 +38,7 @@ layout: portfolio
       {% if hero_link %}<div class="case-hero__title">{% endif %}
       <h1>{{ page.title }}</h1>
       {% if hero_link %}
-        <a class="button button--primary" href="{{ hero_link.url }}"{% if hero_link.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ hero_link.label }} <span aria-hidden="true">↗</span></a>
+        <a class="button button--primary" href="{{ hero_link.url }}"{% if hero_link.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ hero_link.label }}</a>
       </div>
       {% endif %}
       <p class="case-summary">{{ page.summary }}</p>
@@ -104,8 +104,8 @@ layout: portfolio
   <footer class="case-footer shell section-rule reveal">
     {% if page.confidentiality_note %}<p class="confidentiality-note">{{ page.confidentiality_note }}</p>{% endif %}
     <div class="case-actions">
-      {% for link in page.links %}{% unless link.placement == 'hero' %}<a class="text-link" href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }} <span aria-hidden="true">↗</span></a>{% endunless %}{% endfor %}
-      <a class="text-link text-link--muted" href="{{ '/projects/' | relative_url }}">All projects <span aria-hidden="true">→</span></a>
+      {% for link in page.links %}{% unless link.placement == 'hero' %}<a class="text-link" href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }}</a>{% endunless %}{% endfor %}
+      <a class="text-link text-link--muted" href="{{ '/projects/' | relative_url }}">All projects</a>
     </div>
   </footer>
 </article>

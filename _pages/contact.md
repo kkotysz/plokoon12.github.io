@@ -18,7 +18,7 @@ hero_position: center 46%
 </header>
 
 <section class="contact-panel shell section-rule reveal">
-  <a class="contact-panel__email" href="mailto:k.kotysz@gmail.com">k.kotysz@gmail.com</a>
+  {% include contact-address.html %}
   <dl>
     <div><dt>Location</dt><dd>Wrocław, Poland</dd></div>
     <div><dt>GitHub</dt><dd><a href="https://github.com/kkotysz" target="_blank" rel="noopener noreferrer">github.com/kkotysz</a></dd></div>

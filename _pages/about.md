@@ -38,5 +38,5 @@ hero_position: center 48%
 
 <section class="about-personal shell section-rule reveal">
   <div><p class="section-index">Outside work</p><h2>Photography</h2></div>
-  <div><p>Photography remains part of this site because it is part of how I observe places, light and technical environments—not a detached archive.</p><a class="text-link" href="{{ '/personal/' | relative_url }}">Photography, blog and teaching <span aria-hidden="true">→</span></a></div>
+  <div><p>Photography remains part of this site because it is part of how I observe places, light and technical environments—not a detached archive.</p><a class="text-link" href="{{ '/personal/' | relative_url }}">Photography, blog and teaching</a></div>
 </section>

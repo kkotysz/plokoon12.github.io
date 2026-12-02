@@ -5,7 +5,7 @@
     {% if page.hero_photo %}
       <figcaption>
         <a class="field-caption" href="{{ '/gallery/photo/' | append: page.hero_photo | append: '/' | relative_url }}" aria-label="View {{ page.hero_caption | default: 'this photograph' }} in the photography archive">
-          {{ page.hero_caption | default: "Photography archive" }} <span aria-hidden="true">↗</span>
+          {{ page.hero_caption | default: "Photography archive" }}
         </a>
       </figcaption>
     {% endif %}
