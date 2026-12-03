@@ -31,7 +31,7 @@ hero_position: center 48%
   <dl>
     <div><dt>Education</dt><dd>PhD in Astronomy in progress at the University of Wrocław, following MSc and BSc degrees in astronomy.</dd></div>
     <div><dt>Publications</dt><dd>Co-author of 13 peer-reviewed papers in major astronomy journals and two proceedings.</dd></div>
-    <div><dt>Teaching</dt><dd>University classes in mathematics, astronomy, statistics, Python, Fortran and Linux.</dd></div>
+    <div><dt>Teaching</dt><dd>University classes in mathematics, astronomy, statistics, <code>Python</code>, <code>Fortran</code> and <code>Linux</code>.</dd></div>
     <div><dt>International work</dt><dd>Technical collaboration, conference talks, posters and workshops across Europe, Asia and the United States.</dd></div>
   </dl>
 </section>

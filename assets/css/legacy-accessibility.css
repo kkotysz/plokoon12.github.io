@@ -12,3 +12,17 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+body {
+  font-family: var(--type-prose);
+  font-weight: 500;
+}
+
+h1, h2, h3, h4, h5, h6, .site-title, .archive__item-title {
+  font-family: var(--type-editorial);
+  font-weight: 400;
+}
+
+code, kbd, pre, samp {
+  font-family: var(--type-mono);
+}

@@ -1,0 +1,35 @@
+@font-face {
+  font-family: "Source Serif 4 Display";
+  src: url("../fonts/source-serif-4-display.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  src: url("../fonts/rajdhani-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  src: url("../fonts/rajdhani-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --type-editorial: "Source Serif 4 Display", Georgia, serif;
+  --type-prose: "Rajdhani", "Arial Narrow", "Segoe UI", sans-serif;
+  --type-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+:where(code, kbd, pre, samp), .technology-name {
+  font-family: var(--type-mono);
+}
+
+:where(p, li, dd) > code,
+:where(p, li, dd) strong > code {
+  font-size: 0.84em;
+}

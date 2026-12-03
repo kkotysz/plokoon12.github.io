@@ -88,7 +88,7 @@ layout: portfolio
 
   <section class="case-detail shell section-rule reveal">
     <div><p class="section-index">Delivery</p><h2>What I built</h2></div>
-    <ul class="editorial-list">{% for contribution in page.contributions %}<li>{{ contribution }}</li>{% endfor %}</ul>
+    <ul class="editorial-list">{% for contribution in page.contributions %}<li>{{ contribution | markdownify }}</li>{% endfor %}</ul>
   </section>
 
   <section class="case-detail shell section-rule reveal">
@@ -104,7 +104,7 @@ layout: portfolio
   <footer class="case-footer shell section-rule reveal">
     {% if page.confidentiality_note %}<p class="confidentiality-note">{{ page.confidentiality_note }}</p>{% endif %}
     <div class="case-actions">
-      {% for link in page.links %}{% unless link.placement == 'hero' %}<a class="text-link" href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }}</a>{% endunless %}{% endfor %}
+      {% for link in page.links %}{% unless link.placement == 'hero' %}<a class="text-link" href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener noreferrer"{% endif %}><span>{{ link.label | markdownify | remove_first: '<p>' | remove: '</p>' | strip }}</span></a>{% endunless %}{% endfor %}
       <a class="text-link text-link--muted" href="{{ '/projects/' | relative_url }}">All projects</a>
     </div>
   </footer>

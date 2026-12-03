@@ -1,10 +1,10 @@
 - name: Software
   items:
-    - Python
-    - Django
-    - JavaScript
-    - PySide6
-    - C and Fortran
+    - "`Python`"
+    - "`Django`"
+    - "`JavaScript`"
+    - "`PySide6`"
+    - "`C` and `Fortran`"
     - Web and desktop applications
   projects:
     - bhtom
@@ -12,20 +12,20 @@
     - scientific-data-processing
 - name: Infrastructure
   items:
-    - Linux
-    - Docker
-    - Prefect
-    - PostgreSQL and InfluxDB
-    - Nginx
+    - "`Linux`"
+    - "`Docker`"
+    - "`Prefect`"
+    - "`PostgreSQL` and `InfluxDB`"
+    - "`Nginx`"
     - Networking
-    - NFS
-    - VPN
+    - "`NFS`"
+    - "`VPN`"
   projects:
     - bhtom
     - alps
 - name: Data
   items:
-    - NumPy, SciPy and Astropy
+    - "`NumPy`, `SciPy` and `Astropy`"
     - Time-series analysis
     - Fourier analysis
     - Image processing
@@ -43,7 +43,7 @@
     - telescope-software-automation
 - name: Delivery
   items:
-    - Testing and CI
+    - "Testing and `CI`"
     - Documentation
     - Grants
     - Teaching

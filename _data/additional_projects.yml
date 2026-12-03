@@ -1,7 +1,7 @@
 - id: astroplanner
   title: AstroPlanner
   eyebrow: Additional software
-  summary: A Python desktop application for planning astronomical observations, combining visibility calculations, external data services, weather analysis, telescope integration and optional local AI support.
+  summary: A `Python` desktop application for planning astronomical observations, combining visibility calculations, external data services, weather analysis, telescope integration and optional local AI support.
   stack_preview:
     - python
     - qt-pyside
@@ -45,8 +45,8 @@
         - technology: pytest
           role: Domain, storage, integration and UI tests
         - technology: github-actions
-          role: Automated CI checks
+          role: Automated `CI` checks
   links:
-    - label: Explore on GitHub
+    - label: Explore on `GitHub`
       url: https://github.com/kkotysz/astroplanner
       external: true

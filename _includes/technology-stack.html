@@ -12,7 +12,7 @@
                 {% if technology.url %}<a class="technology-item__identity" href="{{ technology.url }}" target="_blank" rel="noopener noreferrer">{% else %}<span class="technology-item__identity">{% endif %}
                   {% include technology-icon.html id=item.technology %}<span>{{ technology.name }}</span>
                 {% if technology.url %}</a>{% else %}</span>{% endif %}
-                <p>{{ item.role }}</p>
+                {{ item.role | markdownify }}
               </li>
             {% endif %}
           {% endfor %}

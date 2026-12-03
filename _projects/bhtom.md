@@ -19,7 +19,7 @@ system_flow:
     icon: photometry
 contributions:
   - Containerised services and processing components for reproducible operation.
-  - Integrated the complete processing pipeline with Prefect during engineering collaboration within BHTOM.
+  - Integrated the complete processing pipeline with `Prefect` during engineering collaboration within BHTOM.
   - Worked on automated CCD image reduction within the wider BHTOM system.
   - Collaborated internationally within BHTOM on system and pipeline integration.
 stack_preview:
@@ -57,7 +57,7 @@ stack_groups:
       - technology: nginx
         role: Reverse proxy and static delivery
       - technology: gunicorn
-        role: Python application serving
+        role: "`Python` application serving"
       - technology: prometheus
         role: Operational metrics
       - technology: graylog
@@ -71,10 +71,10 @@ tradeoffs:
   - Reproducibility and operability mattered more than exposing internal implementation detail.
   - Independent instruments produce heterogeneous inputs, so the public case study focuses on boundaries and data flow rather than private deployment specifics.
 links:
-  - label: Open public BHTOM
+  - label: Open public `BHTOM`
     url: https://bh-tom2.astrouw.edu.pl/about/
     external: true
-  - label: View public BHTOM2 source
+  - label: View public `BHTOM2` source
     url: https://github.com/BHTOM-Team/bhtom2
     external: true
 skills:

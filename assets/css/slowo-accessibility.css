@@ -1,6 +1,22 @@
+@import url("./typography.css");
+
 :root {
   --danger-aa: #963838;
   --green-aa: #285d3d;
+}
+
+body {
+  font-family: var(--type-prose);
+  font-weight: 500;
+}
+
+h1, h2, h3 {
+  font-family: var(--type-editorial);
+  font-weight: 400;
+}
+
+.row-word-input, .move-word, .word-chip {
+  font-family: var(--type-mono);
 }
 
 :root[data-theme="dark"] {

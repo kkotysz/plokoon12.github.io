@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-appearance="dark">
   <head>
     {% assign portfolio_asset_version = site.time | date: "%s" %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light">
-    <meta name="theme-color" content="#f6f2e8">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#222831">
     <script>document.documentElement.classList.add("js");</script>
     <script src="{{ '/assets/js/portfolio-theme.js' | relative_url }}?v={{ portfolio_asset_version }}"></script>
 
@@ -34,7 +34,9 @@
     <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
     <link rel="preload" href="{{ '/assets/fonts/source-serif-4-display.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ '/assets/fonts/rajdhani-medium.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/css/typography.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}?v={{ portfolio_asset_version }}">
+    {% include page-transitions-head.html %}
     <link rel="alternate" type="application/atom+xml" title="{{ site.title }} feed" href="{{ '/feed.xml' | relative_url }}">
 
     <script type="application/ld+json">

@@ -20,7 +20,7 @@ system_flow:
 contributions:
   - Designed and implemented the current public ALPS website.
   - Brought station status, the network map and SQM measurements into one interface.
-  - Connected public views to time-series measurements stored in InfluxDB.
+  - Connected public views to time-series measurements stored in `InfluxDB`.
   - Presented environmental context alongside images and night-sky brightness data.
   - Contributed within the team developing the wider measurement system.
 stack_preview:

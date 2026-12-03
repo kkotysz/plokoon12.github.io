@@ -128,7 +128,9 @@ await runTest("responsive sources and first viewport", async () => {
         const photography = document.querySelector(".photography-teaser");
         const video = document.querySelector("[data-hero-video]");
         const cue = document.querySelector(".hero-scroll");
-        const actions = Array.from(document.querySelectorAll(".hero-actions a"));
+        const links = Array.from(hero.querySelectorAll("a"));
+        const projectLink = links[0];
+        const projectLinkBox = projectLink?.getBoundingClientRect();
         const frameBox = backdrop.getBoundingClientRect();
         const headingBox = hero.querySelector("h1").getBoundingClientRect();
 
@@ -142,10 +144,8 @@ await runTest("responsive sources and first viewport", async () => {
           source: video.currentSrc,
           cueText: cue.innerText.replace(/\s+/g, " ").trim(),
           cueAvailable: cue.getBoundingClientRect().width > 0,
-          actionsVisible: actions.length === 3 && actions.every((action) => {
-            const box = action.getBoundingClientRect();
-            return box.top >= 0 && box.bottom <= innerHeight;
-          }),
+          links: links.map((link) => link.getAttribute("href")),
+          projectLinkVisible: Boolean(projectLinkBox && projectLinkBox.top >= 0 && projectLinkBox.bottom <= innerHeight),
           overflow: document.documentElement.scrollWidth - innerWidth
         };
       });
@@ -159,7 +159,8 @@ await runTest("responsive sources and first viewport", async () => {
       assert.ok(state.source.includes(viewport.source), `Unexpected source: ${state.source}`);
       assert.match(state.cueText, /SCROLL TO MOVE THE TELESCOPE/i);
       assert.equal(state.cueAvailable, true);
-      assert.equal(state.actionsVisible, true);
+      assert.deepEqual(state.links, ["/projects/"]);
+      assert.equal(state.projectLinkVisible, true);
       assert.ok(state.overflow <= 0, `Horizontal overflow: ${state.overflow}px`);
     } finally {
       await closeHome(context, consoleErrors);
