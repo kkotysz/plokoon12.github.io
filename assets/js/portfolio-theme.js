@@ -5,17 +5,18 @@
   var themeColor = document.querySelector('meta[name="theme-color"]');
   var scheme = document.querySelector('meta[name="color-scheme"]');
   var storageKey = "portfolio-appearance";
-  var theme = "light";
+  var defaultTheme = root.dataset.appearance;
+  var theme = defaultTheme;
 
   function applyTheme(next) {
-    theme = next;
+    theme = next === "light" || next === "dark" ? next : defaultTheme;
     root.dataset.appearance = theme;
     if (themeColor) themeColor.content = theme === "dark" ? "#222831" : "#f6f2e8";
     if (scheme) scheme.content = theme;
   }
 
   try {
-    if (localStorage.getItem(storageKey) === "dark") theme = "dark";
+    theme = localStorage.getItem(storageKey);
   } catch (error) {
     // The control still works when storage is disabled.
   }
@@ -39,8 +40,8 @@
       }
     });
     window.addEventListener("storage", function (event) {
-      if (event.key !== storageKey) return;
-      applyTheme(event.newValue === "dark" ? "dark" : "light");
+      if (event.key !== storageKey && event.key !== null) return;
+      applyTheme(event.newValue);
       updateToggle();
     });
     updateToggle();

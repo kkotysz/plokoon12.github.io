@@ -1,19 +1,11 @@
-@font-face {
-  font-family: "Source Serif 4 Display";
-  src: url("../fonts/source-serif-4-display.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
 * {
   box-sizing: border-box;
 }
 
 :root {
-  --gallery-sans: "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
-  --gallery-serif: "Source Serif 4 Display", Georgia, serif;
-  --gallery-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --gallery-sans: var(--type-prose);
+  --gallery-serif: var(--type-editorial);
+  --gallery-mono: var(--type-mono);
   --tile-size: 220px;
   --tile-gap: 10px;
   --radius-xl: 26px;
@@ -44,6 +36,7 @@ body.gallery-page {
   min-height: 100vh;
   color: var(--ink);
   font-family: var(--gallery-sans);
+  font-weight: 500;
   background:
     radial-gradient(circle at var(--pointer-x) var(--pointer-y), color-mix(in srgb, var(--accent-a) 24%, transparent), transparent 36%),
     radial-gradient(circle at 10% 10%, color-mix(in srgb, var(--accent-b) 22%, transparent), transparent 28%),
@@ -473,24 +466,6 @@ body.gallery-page::before {
   letter-spacing: 0.02em;
 }
 
-.gallery-brandbar nav {
-  display: flex;
-  gap: 1.2rem;
-}
-
-.gallery-brandbar nav a {
-  color: var(--ink-soft);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-}
-
-.gallery-brandbar nav a:hover,
-.gallery-brandbar nav a[aria-current="page"] {
-  color: var(--accent-a);
-}
-
 .ambient {
   position: fixed;
   width: min(44vw, 580px);
@@ -538,8 +513,16 @@ body.gallery-page::before {
 
 .gallery-title {
   margin: clamp(0.65rem, 3vw, 2rem) 0 0.75rem;
-  font: 400 clamp(2.4rem, 1.8rem + 2.4vw, 4.65rem) / 1.04 var(--gallery-serif);
+  font-family: var(--gallery-serif);
+  font-size: clamp(2.4rem, 1.8rem + 2.4vw, 4.65rem);
+  font-weight: 400;
+  line-height: 1.04;
   letter-spacing: -0.035em;
+}
+
+.gallery-page :is(.tile-title, .lg-title, .shortcut-content h2) {
+  font-family: var(--gallery-serif);
+  font-weight: 400;
 }
 
 @media (max-width: 520px) {
@@ -549,10 +532,6 @@ body.gallery-page::before {
 
   .gallery-brandbar__brand strong {
     display: none;
-  }
-
-  .gallery-brandbar nav {
-    gap: 0.8rem;
   }
 }
 
@@ -574,21 +553,6 @@ body.gallery-page::before {
   text-transform: uppercase;
   font-weight: 700;
   color: var(--ink-soft);
-}
-
-.hero-title {
-  margin: 0;
-  font-size: clamp(2rem, 5.5vw, 4rem);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  font-weight: 800;
-  text-wrap: balance;
-  background: linear-gradient(120deg, var(--accent-b), var(--accent-a), var(--accent-c));
-  background-size: 160% 160%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: titleShift 10s linear infinite;
 }
 
 .hero-subtitle {
@@ -1104,7 +1068,7 @@ body.gallery-page .pill-link--instagram:focus-within {
   z-index: 140;
 }
 
-.pill-link--instagram:hover .insta-preview {
+.pill-link--instagram:is(:hover, :focus-visible) .insta-preview {
   opacity: 1;
   transform: translateX(-50%) scale(1);
 }
@@ -1147,7 +1111,7 @@ body.gallery-page .pill-link--instagram:focus-within {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.58);
   color: var(--ink);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1465,7 +1429,7 @@ body.gallery-page[data-theme="rainbow"] #country-tags .chip--country.is-active {
   border: 1px solid var(--line);
   background: var(--panel-strong);
   box-shadow: var(--shadow-strong);
-  padding: 0.65rem 0.3rem;
+  padding: 0.65rem 0.5rem;
   min-height: min(70vh, 920px);
 }
 
@@ -1597,9 +1561,8 @@ body.gallery-page[data-theme="rainbow"] #country-tags .chip--country.is-active {
 
 .tile-tags {
   margin: 0;
-  font-family: var(--gallery-mono);
-  font-size: 0.64rem;
-  line-height: 1.2;
+  font-size: 0.75rem;
+  line-height: 1.4;
   color: rgba(255, 255, 255, 0.82);
 }
 
@@ -1769,7 +1732,6 @@ body.gallery-page[data-theme="rainbow"] #country-tags .chip--country.is-active {
 
 .lg-tags {
   margin: 0;
-  font-family: var(--gallery-mono);
   font-size: 0.84rem;
   opacity: 0.84;
 }
@@ -1880,7 +1842,6 @@ body.gallery-page[data-theme="rainbow"] #country-tags .chip--country.is-active {
 }
 
 .lg-exif-preview-tags {
-  font-family: var(--gallery-mono);
   font-size: 0.74rem;
   line-height: 1.25;
   color: rgba(255, 255, 255, 0.84);
@@ -1973,15 +1934,6 @@ body.gallery-page[data-theme="rainbow"] #country-tags .chip--country.is-active {
   }
   100% {
     transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes titleShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
   }
 }
 
@@ -2180,7 +2132,7 @@ body.gallery-page[data-theme="rainbow"] #country-tags .chip--country.is-active {
   }
 
   .chip-head-button {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     letter-spacing: 0.06em;
   }
 }
@@ -2196,10 +2148,6 @@ body.gallery-page[data-theme="rainbow"] #country-tags .chip--country.is-active {
 
   .hero-kicker {
     font-size: 0.62rem;
-  }
-
-  .hero-title {
-    font-size: clamp(1.8rem, 10vw, 2.7rem);
   }
 
   .hero-subtitle {
@@ -2380,7 +2328,7 @@ body.gallery-page[data-theme="rainbow"] #country-tags .chip--country.is-active {
 
   .gallery-stage {
     border-radius: 16px;
-    padding: 0.45rem 0.28rem calc(0.55rem + env(safe-area-inset-bottom));
+    padding: 0.45rem 0.5rem calc(0.55rem + env(safe-area-inset-bottom));
   }
 
   .tile-permalink-chip {

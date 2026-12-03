@@ -11,7 +11,7 @@
   highlights:
     - "Operate BHTOM, coordinating and monitoring observations across a network of **more than 100 telescopes**."
     - "Helped standardise the **automatic CCD image-reduction workflow** and package it in containers for distributed observatory deployments."
-    - "Integrated the **complete processing pipeline with Prefect** during on-site engineering collaboration within BHTOM."
+    - "Integrated the **complete processing pipeline with `Prefect`** during on-site engineering collaboration within BHTOM."
   projects:
     - bhtom
 
@@ -29,7 +29,7 @@
     - "Built analysis programs for **heterogeneous photometric time series** from space missions and ground-based observatories, including screening, Fourier analysis and long-term variability tracking."
     - "Operated and diagnosed professional instruments during **168 observing nights**: 87 at Białków and 81 across four campaigns in Chile."
     - "Secured and delivered **NCN PRELUDIUM-17** project 2019/33/N/ST9/01818, covering proposal preparation, data acquisition, analysis, documentation and reporting."
-    - "Taught mathematics, astronomy, statistics, Python, Fortran and Linux and presented research through talks and posters at national and international conferences."
+    - "Taught mathematics, astronomy, statistics, `Python`, `Fortran` and `Linux` and presented research through talks and posters at national and international conferences."
   projects:
     - alps
     - scientific-data-processing

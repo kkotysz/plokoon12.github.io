@@ -13,7 +13,7 @@ const viewports = [
   { width: 1920, height: 1080 }
 ];
 const pages = [
-  { name: "home", route: "/", sections: { evidence: "#evidence", projects: ".project-row", capabilities: ".competency-section", photography: ".photography-teaser" } },
+  { name: "home", route: "/", sections: { evidence: "#evidence", projects: ".project-row", skills: ".project-skills", photography: ".photography-teaser" } },
   { name: "projects", route: "/projects/", sections: { index: ".project-index" } },
   ...["bhtom", "alps", "scientific-data-processing", "telescope-software-automation"].map((name) => ({
     name, route: `/projects/${name}/`, sections: { scale: ".case-metrics", system: ".system-section" }

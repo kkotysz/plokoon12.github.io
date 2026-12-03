@@ -1,0 +1,51 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  :is(.site-header, .gallery-brandbar) {
+    view-transition-name: page-masthead;
+  }
+
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: 240ms;
+  }
+
+  ::view-transition-group(page-masthead) {
+    z-index: 1;
+    animation: none;
+  }
+
+  ::view-transition-old(page-masthead) {
+    display: none;
+  }
+
+  ::view-transition-new(page-masthead),
+  ::view-transition-old(root) {
+    mix-blend-mode: normal;
+    animation: none;
+  }
+
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: page-reveal 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  @keyframes page-reveal {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+
+  .page-enter-fallback main {
+    animation: page-enter 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @keyframes page-enter {
+    from { clip-path: inset(0 20% 0 0); opacity: 0.85; }
+    to { clip-path: inset(0); opacity: 1; }
+  }
+}

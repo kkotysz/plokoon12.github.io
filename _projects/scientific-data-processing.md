@@ -23,7 +23,7 @@ contributions:
   - Reduced the dataset to a scientifically focused candidate set.
   - Applied Fourier analysis to identify and characterise variability.
   - Prepared spectroscopic material for analysis.
-  - Built and maintain lcView, a Python workbench integrating native C and Fortran engines for light-curve analysis.
+  - Built and maintain `lcView`, a `Python` workbench integrating native `C` and `Fortran` engines for light-curve analysis.
 stack_preview:
   - python
   - numpy
@@ -68,7 +68,7 @@ tradeoffs:
   - Automated screening provides scale, while final candidate selection still requires scientific judgement.
   - Combining datasets with different cadence and baselines requires careful separation of comparable and complementary evidence.
 links:
-  - label: Explore lcView on GitHub
+  - label: Explore `lcView` on `GitHub`
     url: https://github.com/kkotysz/lcView
     external: true
   - label: About the TESS mission

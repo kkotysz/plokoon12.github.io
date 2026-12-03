@@ -1,0 +1,8 @@
+<link rel="stylesheet" href="{{ '/assets/css/page-transitions.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script>
+  if (!("CSSViewTransitionRule" in window) &&
+      document.referrer.startsWith(location.origin + "/") &&
+      performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+    document.documentElement.classList.add("page-enter-fallback");
+  }
+</script>

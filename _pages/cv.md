@@ -12,7 +12,7 @@ hero_position: center 58%
 <header class="page-intro page-hero cv-intro">
   <div class="page-hero__content shell">
     <p class="section-index">Curriculum vitae</p><h1>Software &<br> Infrastructure CV.</h1>
-    <p class="page-intro__lead">A concise, two-page record of software engineering, Linux infrastructure, scientific systems and telescope automation.</p>
+    <p class="page-intro__lead">A concise, two-page record of software engineering, <span class="technology-name">Linux</span> infrastructure, scientific systems and telescope automation.</p>
     <div class="cv-intro__actions link-group">
       <a class="button button--primary" href="{{ cv.file | relative_url }}" download>Download CV · PDF</a>
       <a class="button button--quiet" href="{{ cv.file | relative_url }}" target="_blank" rel="noopener noreferrer">Open in browser</a>
@@ -25,8 +25,8 @@ hero_position: center 58%
   <p class="section-index">01 / Document</p>
   <div class="cv-feature__copy">
     <h2 id="cv-document-title">{{ cv.title }}</h2>
-    <p>{{ cv.description }}</p>
-    <ul class="editorial-list">{% for highlight in cv.highlights %}<li>{{ highlight }}</li>{% endfor %}</ul>
+    {{ cv.description | markdownify }}
+    <ul class="editorial-list">{% for highlight in cv.highlights %}<li>{{ highlight | markdownify }}</li>{% endfor %}</ul>
   </div>
   <dl class="cv-feature__meta">
     <div><dt>Format</dt><dd>{{ cv.format }}</dd></div>

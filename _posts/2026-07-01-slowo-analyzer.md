@@ -39,7 +39,7 @@ The dictionary combines five-letter forms from **SJP.PL** with the **KWJP100** f
 
 ## Built for the browser
 
-Słowo Analyzer is a static **React** and **TypeScript** application built with **Vite**. Ranking and solver calculations run in a Web Worker, so the interface remains responsive while more expensive strategies are evaluated. The app stores its dictionary cache and preferences locally and can work offline after the first visit.
+Słowo Analyzer is a static **`React`** and **`TypeScript`** application built with **`Vite`**. Ranking and solver calculations run in a `Web Worker`, so the interface remains responsive while more expensive strategies are evaluated. The app stores its dictionary cache and preferences locally and can work offline after the first visit.
 
 Everything runs in the browser—there is no account, no backend and no game data sent to a server.
 

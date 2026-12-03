@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  {% assign gallery_assets_v = "g5" %}
+  {% assign gallery_assets_v = "g6" %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b0d">
@@ -15,7 +15,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/css/lg-thumbnail.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
+  <link rel="stylesheet" href="{{ '/assets/css/typography.css' | relative_url }}">
   <link rel="stylesheet" href="/assets/css/shuffle.css?v={{ gallery_assets_v }}">
+  {% include page-transitions-head.html %}
 
   <link rel="preload" href="/assets/fonts/source-serif-4-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="shortcut icon" type="image/png" href="/favicon.png">
@@ -42,10 +44,6 @@
       <span aria-hidden="true"></span>
       <strong>Krzysztof Kotysz</strong>
     </a>
-    <nav aria-label="Portfolio links">
-      <a href="/personal/">Personal</a>
-      <a href="/gallery/" aria-current="page">Photography</a>
-    </nav>
   </header>
   <div class="ambient ambient--left" aria-hidden="true"></div>
   <div class="ambient ambient--right" aria-hidden="true"></div>

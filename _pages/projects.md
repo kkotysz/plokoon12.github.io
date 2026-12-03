@@ -31,9 +31,9 @@ hero_position: center 52%
   <section class="secondary-project shell section-rule reveal">
     <div><p class="section-index">{{ project.eyebrow }}</p><h2>{{ project.title }}</h2>{% include technology-preview.html items=project.stack_preview label=project.title %}</div>
     <div>
-      <p>{{ project.summary }}</p>
+      {{ project.summary | markdownify }}
       {% include technology-stack.html groups=project.stack_groups scope=project.id %}
-      <div class="link-group">{% for link in project.links %}<a class="text-link" href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }}</a>{% endfor %}</div>
+      <div class="link-group">{% for link in project.links %}<a class="text-link" href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener noreferrer"{% endif %}><span>{{ link.label | markdownify | remove_first: '<p>' | remove: '</p>' | strip }}</span></a>{% endfor %}</div>
     </div>
   </section>
 {% endfor %}

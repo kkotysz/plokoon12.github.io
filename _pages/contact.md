@@ -21,7 +21,7 @@ hero_position: center 46%
   {% include contact-address.html %}
   <dl>
     <div><dt>Location</dt><dd>Wrocław, Poland</dd></div>
-    <div><dt>GitHub</dt><dd><a href="https://github.com/kkotysz" target="_blank" rel="noopener noreferrer">github.com/kkotysz</a></dd></div>
+    <div><dt>GitHub</dt><dd><a class="technology-name" href="https://github.com/kkotysz" target="_blank" rel="noopener noreferrer">github.com/kkotysz</a></dd></div>
     <div><dt>ORCID</dt><dd><a href="https://orcid.org/0000-0003-4960-7463" target="_blank" rel="noopener noreferrer">0000-0003-4960-7463</a></dd></div>
     <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/krzysztof-kotysz-574031163/" target="_blank" rel="noopener noreferrer">Krzysztof Kotysz</a></dd></div>
     <div><dt>CV</dt><dd><a href="{{ primary_cv.file | relative_url }}" download>Download PDF</a></dd></div>

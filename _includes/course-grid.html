@@ -4,7 +4,7 @@
   {% for course in available_courses %}
     <a class="button course-button{% if course.id == active_course %} active{% endif %}" href="{{ course.href }}"{% if course.id == active_course %} aria-current="page"{% endif %}>
       <i class="{{ course.icon }}" aria-hidden="true"></i>
-      <span class="course-label{% if course.line_break %} multiline{% endif %}">{{ course.label }}</span>
+      <span class="course-label technology-name{% if course.line_break %} multiline{% endif %}">{{ course.label }}</span>
     </a>
   {% endfor %}
 </nav>
